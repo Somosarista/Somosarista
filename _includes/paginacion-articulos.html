@@ -1,0 +1,11 @@
+{%- if paginator.total_pages > 1 -%}
+<nav class="pagination{% if include.top %} pagination--top{% endif %}" aria-label="{{ include.label }}">
+  {%- for number in (1..paginator.total_pages) %}
+  {%- if number == paginator.page %}
+  <span aria-current="page" aria-label="Página {{ number }}">{{ number }}</span>
+  {%- else %}
+  <a href="{% include ruta-listado-articulos.html number=number %}" aria-label="Página {{ number }}">{{ number }}</a>
+  {%- endif %}
+  {%- endfor %}
+</nav>
+{%- endif -%}

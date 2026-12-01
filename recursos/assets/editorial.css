@@ -196,6 +196,7 @@
 
 .article-listing .pagination {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
   padding: 28px 0 52px;

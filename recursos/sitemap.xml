@@ -1,25 +1,14 @@
+---
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://somosarista.cl/recursos/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/que-debe-contener-un-contrato-de-arrendamiento/</loc><lastmod>2026-11-24</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/contrato-plazo-fijo-o-indefinido/</loc><lastmod>2026-11-24</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/contrato-de-arriendo-ante-notario/</loc><lastmod>2026-11-24</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/arriendo-verbal/</loc><lastmod>2026-11-24</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/lecturas-de-medidores-en-un-arriendo/</loc><lastmod>2026-11-24</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/comunicacion-arrendador-arrendatario/</loc><lastmod>2026-11-24</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/arrendatario-no-responde-mensajes/</loc><lastmod>2026-11-24</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/reparaciones-vivienda-arrendada/</loc><lastmod>2026-11-24</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/vender-propiedad-arrendada/</loc><lastmod>2026-11-24</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/renovacion-contrato-de-arriendo/</loc><lastmod>2026-11-24</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/pagina/2/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/cambiar-cerradura-inmueble-arrendado/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/inmueble-arrendado-aparentemente-abandonado/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/plazo-oposicion-procedimiento-monitorio/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/antes-de-contratar-abogado-arriendo/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/arrendatario-reconoce-deuda-no-puede-pagar/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/reparacion-cerradura-arriendo/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/calcular-deuda-de-arriendo/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/pago-integro-deuda-procedimiento-monitorio/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/documentar-modificacion-contrato-arriendo/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://somosarista.cl/recursos/reajuste-arriendo-por-ipc/</loc><lastmod>2026-12-01</lastmod></url>
+  {%- assign listings = site.pages | sort: 'url' %}
+  {%- for listing in listings %}
+    {%- if listing.path == 'recursos/index.html' or listing.url contains '/recursos/pagina/' %}
+  <url><loc>{{ listing.url | replace: '/index.html', '/' | absolute_url }}</loc>{% if site.posts.first %}<lastmod>{{ site.posts.first.date | date: '%Y-%m-%d' }}</lastmod>{% endif %}</url>
+    {%- endif %}
+  {%- endfor %}
+  {%- for article in site.posts %}
+  <url><loc>{{ article.url | absolute_url }}</loc><lastmod>{{ article.date | date: '%Y-%m-%d' }}</lastmod></url>
+  {%- endfor %}
 </urlset>

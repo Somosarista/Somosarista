@@ -1,0 +1,7 @@
+{%- for article in site.posts -%}
+  {%- if article.url == page.url -%}
+    {%- assign listing_number = forloop.index0 | divided_by: site.paginate | plus: 1 -%}
+    {%- include ruta-listado-articulos.html number=listing_number -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}

@@ -1,0 +1,8 @@
+url: https://somosarista.cl
+baseurl: ""
+timezone: America/Santiago
+permalink: /recursos/:slug/
+paginate: 12
+paginate_path: /recursos/pagina/:num/
+plugins:
+  - jekyll-paginate

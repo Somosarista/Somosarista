@@ -1,142 +1,64 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><meta name="theme-color" content="#FAFAF6"><title>Artículos sobre arriendos en Chile | ARISTA</title><meta name="description" content="Artículos y orientaciones para propietarios y arrendatarios sobre contratos de arriendo, vivienda y restitución de inmuebles en Chile."><link rel="canonical" href="https://somosarista.cl/recursos/"><meta property="og:type" content="website"><meta property="og:title" content="ARISTA · Artículos"><meta property="og:description" content="Una mirada clara y práctica sobre los arriendos en Chile."><meta property="og:url" content="https://somosarista.cl/recursos/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:wght@400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="/recursos/assets/editorial.css"><link rel="next" href="https://somosarista.cl/recursos/pagina/2/"></head><body class="article-listing">
+---
+---
+{%- assign listing_number = paginator.page | default: 1 -%}
+{%- capture listing_path -%}{% include ruta-listado-articulos.html number=listing_number %}{%- endcapture -%}
+{%- assign listing_url = listing_path | absolute_url -%}
+{%- capture listing_suffix -%}{% if listing_number > 1 %} · Página {{ listing_number }}{% endif %}{%- endcapture -%}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#FAFAF6">
+  <title>Artículos sobre arriendos en Chile{{ listing_suffix }} | ARISTA</title>
+  <meta name="description" content="Artículos y orientaciones para propietarios y arrendatarios sobre contratos de arriendo, vivienda y restitución de inmuebles en Chile.">
+  <link rel="canonical" href="{{ listing_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ARISTA · Artículos">
+  <meta property="og:description" content="Una mirada clara y práctica sobre los arriendos en Chile.">
+  <meta property="og:url" content="{{ listing_url }}">
+  <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
+  <link rel="shortcut icon" href="/favicon.svg?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/recursos/assets/editorial.css">
+  {%- if paginator.previous_page %}
+  {% capture previous_path %}{% include ruta-listado-articulos.html number=paginator.previous_page %}{% endcapture -%}
+  <link rel="prev" href="{{ previous_path | absolute_url }}">
+  {%- endif %}
+  {%- if paginator.next_page %}
+  <link rel="next" href="{{ paginator.next_page_path | absolute_url }}">
+  {%- endif %}
+</head>
+<body class="article-listing">
 <header class="site-header"><a class="identity" href="https://somosarista.cl"><span class="logo">ARISTA</span><span class="bar" aria-hidden="true"></span><small>Artículos</small></a><a class="back" href="https://somosarista.cl">Volver al sitio ↗</a></header>
-<main><section class="intro"><h1>Artículos.</h1></section>
-<nav class="pagination pagination--top" aria-label="Paginación superior de artículos"><span aria-current="page" aria-label="Página 1">1</span><a href="/recursos/pagina/2/" aria-label="Página 2">2</a></nav>
-<div class="portfolio" aria-label="Artículos">
-  <article class="story" id="tarjeta-01">
-    <a class="story-link" href="/recursos/que-debe-contener-un-contrato-de-arrendamiento/" aria-labelledby="titulo-01" aria-describedby="bajada-01">
-      <div class="story-media" style="--story-image-position:50% 58%">
-        <img src="/recursos/assets/01.jpg" width="1541" height="2047" alt="Fachada amarilla de vivienda urbana" loading="eager" fetchpriority="high" decoding="async">
-      </div>
-      <div class="story-copy">
-        <time class="story-date" datetime="2026-11-24">24 nov 2026</time>
-        <h2 id="titulo-01">¿Qué información debe contener un contrato de arrendamiento?</h2>
-        <p class="story-description" id="bajada-01">Revisa qué datos, condiciones y anexos conviene dejar por escrito al pactar un arriendo.</p>
-        <span class="story-cta">Leer artículo <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-  </article>
-  <article class="story" id="tarjeta-02">
-    <a class="story-link" href="/recursos/contrato-plazo-fijo-o-indefinido/" aria-labelledby="titulo-02" aria-describedby="bajada-02">
-      <div class="story-media" style="--story-image-position:50% 52%">
-        <img src="/recursos/assets/02.jpg" width="2048" height="1183" alt="Edificio residencial oscuro" loading="eager" decoding="async">
-      </div>
-      <div class="story-copy">
-        <time class="story-date" datetime="2026-11-24">24 nov 2026</time>
-        <h2 id="titulo-02">¿Qué diferencias existen entre un contrato de plazo fijo y uno indefinido?</h2>
-        <p class="story-description" id="bajada-02">Entiende cómo la duración del contrato influye en la renovación, los avisos y la restitución.</p>
-        <span class="story-cta">Leer artículo <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-  </article>
-  <article class="story" id="tarjeta-03">
-    <a class="story-link" href="/recursos/contrato-de-arriendo-ante-notario/" aria-labelledby="titulo-03" aria-describedby="bajada-03">
-      <div class="story-media" style="--story-image-position:50% 54%">
-        <img src="/recursos/assets/03.jpg" width="1365" height="2048" alt="Puerta de madera de vivienda con fachada ornamentada" loading="eager" decoding="async">
-      </div>
-      <div class="story-copy">
-        <time class="story-date" datetime="2026-11-24">24 nov 2026</time>
-        <h2 id="titulo-03">¿Es necesario firmar el contrato ante notario?</h2>
-        <p class="story-description" id="bajada-03">Qué cambia al autorizar las firmas ante notario y cómo acreditar un arriendo que se pactó de palabra.</p>
-        <span class="story-cta">Leer artículo <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-  </article>
-  <article class="story" id="tarjeta-04">
-    <a class="story-link" href="/recursos/arriendo-verbal/" aria-labelledby="titulo-04" aria-describedby="bajada-04">
-      <div class="story-media" style="--story-image-position:50% 72%">
-        <img src="/recursos/assets/04.jpg" width="1181" height="2048" alt="Perro sentado dentro de la vivienda reflejado en un espejo" loading="lazy" decoding="async">
-      </div>
-      <div class="story-copy">
-        <time class="story-date" datetime="2026-11-24">24 nov 2026</time>
-        <h2 id="titulo-04">¿Qué ocurre cuando existe un acuerdo de arriendo exclusivamente verbal?</h2>
-        <p class="story-description" id="bajada-04">Descubre qué comprobantes y mensajes ayudan a acreditar las condiciones de un arriendo acordado de palabra.</p>
-        <span class="story-cta">Leer artículo <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-  </article>
-  <article class="story" id="tarjeta-05">
-    <a class="story-link" href="/recursos/lecturas-de-medidores-en-un-arriendo/" aria-labelledby="titulo-05" aria-describedby="bajada-05">
-      <div class="story-media" style="--story-image-position:50% 58%">
-        <img src="/recursos/assets/05.jpg" width="2048" height="1365" alt="Sala de estar con terraza" loading="lazy" decoding="async">
-      </div>
-      <div class="story-copy">
-        <time class="story-date" datetime="2026-11-24">24 nov 2026</time>
-        <h2 id="titulo-05">¿Por qué conviene registrar las lecturas de los medidores?</h2>
-        <p class="story-description" id="bajada-05">Cómo usar fotos y lecturas de agua, luz y gas para aclarar qué consumos corresponden a cada período.</p>
-        <span class="story-cta">Leer artículo <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-  </article>
-  <article class="story" id="tarjeta-06">
-    <a class="story-link" href="/recursos/comunicacion-arrendador-arrendatario/" aria-labelledby="titulo-06" aria-describedby="bajada-06">
-      <div class="story-media" style="--story-image-position:50% 58%">
-        <img src="/recursos/assets/06.jpg" width="1365" height="2047" alt="Interior doméstico con muebles y lámpara" loading="lazy" decoding="async">
-      </div>
-      <div class="story-copy">
-        <time class="story-date" datetime="2026-11-24">24 nov 2026</time>
-        <h2 id="titulo-06">¿Cómo mantener una comunicación ordenada entre arrendador y arrendatario?</h2>
-        <p class="story-description" id="bajada-06">Acuerda un canal de contacto y deja por escrito los avisos, pagos y solicitudes de reparación.</p>
-        <span class="story-cta">Leer artículo <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-  </article>
-  <article class="story" id="tarjeta-07">
-    <a class="story-link" href="/recursos/arrendatario-no-responde-mensajes/" aria-labelledby="titulo-07" aria-describedby="bajada-07">
-      <div class="story-media" style="--story-image-position:50% 52%">
-        <img src="/recursos/assets/07.jpg" width="1365" height="2048" alt="Rincón doméstico iluminado con sillón" loading="lazy" decoding="async">
-      </div>
-      <div class="story-copy">
-        <time class="story-date" datetime="2026-11-24">24 nov 2026</time>
-        <h2 id="titulo-07">¿Qué hacer cuando el arrendatario no responde los mensajes?</h2>
-        <p class="story-description" id="bajada-07">Cómo dejar constancia de los intentos de contacto y decidir cuándo corresponde hacer otra gestión.</p>
-        <span class="story-cta">Leer artículo <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-  </article>
-  <article class="story" id="tarjeta-08">
-    <a class="story-link" href="/recursos/reparaciones-vivienda-arrendada/" aria-labelledby="titulo-08" aria-describedby="bajada-08">
-      <div class="story-media" style="--story-image-position:50% 58%">
-        <img src="/recursos/assets/08.jpg" width="1427" height="2048" alt="Sala de estar con chimenea y materiales naturales" loading="lazy" decoding="async">
-      </div>
-      <div class="story-copy">
-        <time class="story-date" datetime="2026-11-24">24 nov 2026</time>
-        <h2 id="titulo-08">¿Quién debe hacerse cargo de las reparaciones de una vivienda arrendada?</h2>
-        <p class="story-description" id="bajada-08">Distingue una mantención de un daño o una falla de la vivienda y revisa qué respaldo conviene guardar.</p>
-        <span class="story-cta">Leer artículo <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-  </article>
-  <article class="story" id="tarjeta-09">
-    <a class="story-link" href="/recursos/vender-propiedad-arrendada/" aria-labelledby="titulo-09" aria-describedby="bajada-09">
-      <div class="story-media" style="--story-image-position:50% 37%">
-        <img src="/recursos/assets/09.jpg" width="1516" height="2048" alt="Edificio residencial de Santiago bajo cielo azul" loading="lazy" decoding="async">
-      </div>
-      <div class="story-copy">
-        <time class="story-date" datetime="2026-11-24">24 nov 2026</time>
-        <h2 id="titulo-09">¿Qué ocurre cuando el propietario decide vender la propiedad arrendada?</h2>
-        <p class="story-description" id="bajada-09">Qué revisar sobre el contrato, las visitas y los avisos cuando el propietario decide vender.</p>
-        <span class="story-cta">Leer artículo <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-  </article>
-  <article class="story" id="tarjeta-10">
-    <a class="story-link" href="/recursos/renovacion-contrato-de-arriendo/" aria-labelledby="titulo-10" aria-describedby="bajada-10">
-      <div class="story-media" style="--story-image-position:50% 55%">
-        <img src="/recursos/assets/10.jpg" width="2047" height="1365" alt="Cocina y salón integrados con ventanas" loading="lazy" decoding="async">
-      </div>
-      <div class="story-copy">
-        <time class="story-date" datetime="2026-11-24">24 nov 2026</time>
-        <h2 id="titulo-10">¿Cómo acordar la renovación de un contrato próximo a vencer?</h2>
-        <p class="story-description" id="bajada-10">Qué conversar antes del vencimiento y cómo documentar la nueva renta, el plazo y las demás condiciones.</p>
-        <span class="story-cta">Leer artículo <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-  </article>
-</div>
-<nav class="pagination" aria-label="Paginación inferior de artículos"><span aria-current="page" aria-label="Página 1">1</span><a href="/recursos/pagina/2/" aria-label="Página 2">2</a></nav>
+<main>
+  <section class="intro"><h1>Artículos.</h1></section>
+  {% include paginacion-articulos.html top=true label="Paginación superior de artículos" %}
+  <div class="portfolio" aria-label="Artículos">
+  {%- for article in paginator.posts %}
+    {%- assign card = article.card %}
+    {%- assign card_id = article.slug %}
+    <article class="story" id="tarjeta-{{ card_id }}">
+      <a class="story-link" href="{{ article.url }}" aria-labelledby="titulo-{{ card_id }}" aria-describedby="bajada-{{ card_id }}">
+        <div class="story-media" style="--story-image-position:{{ card.position }}">
+          <img src="{{ card.image }}" width="{{ card.width }}" height="{{ card.height }}" alt="{{ card.alt | escape }}" loading="{% if forloop.index <= 3 %}eager{% else %}lazy{% endif %}"{% if forloop.first %} fetchpriority="high"{% endif %} decoding="async">
+        </div>
+        <div class="story-copy">
+          {% include fecha-articulo.html date=article.date class="story-date" %}
+          <h2 id="titulo-{{ card_id }}">{{ article.title | escape }}</h2>
+          <p class="story-description" id="bajada-{{ card_id }}">{{ card.description | escape }}</p>
+          <span class="story-cta">Leer artículo <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </article>
+  {%- endfor %}
+  </div>
+  {% include paginacion-articulos.html label="Paginación inferior de artículos" %}
 </main>
 <footer class="footer"><span>ARISTA · Artículos sobre arrendamiento en Chile</span><a href="https://somosarista.cl">somosarista.cl</a></footer>
-
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"ARISTA · Artículos","url":"https://somosarista.cl/recursos/","inLanguage":"es-CL","isPartOf":{"@type":"WebSite","name":"ARISTA","url":"https://somosarista.cl/"}}</script></body></html>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"ARISTA · Artículos{{ listing_suffix }}","url":"{{ listing_url }}","inLanguage":"es-CL","isPartOf":{"@type":"WebSite","name":"ARISTA","url":"https://somosarista.cl/"}}</script>
+</body>
+</html>

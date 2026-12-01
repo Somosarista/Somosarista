@@ -1,0 +1,5 @@
+{%- if include.number == 1 -%}
+  /recursos/
+{%- else -%}
+  {{ site.paginate_path | replace: ':num', include.number }}
+{%- endif -%}
