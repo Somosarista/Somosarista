@@ -13,12 +13,12 @@ gtag('config', 'AW-18496498958');
 .arista-hero-section{border:0;padding:0}
 .wrap.hero.arista-hero-cover{width:100%;max-width:none;min-height:calc(100svh - 72px);padding:72px max(32px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:flex-start;position:relative;isolation:isolate;overflow:hidden;color:#F8F5EF;background:#173F34}
 .arista-hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 54%;z-index:-2}
-.arista-hero-cover:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,34,29,.69) 0%,rgba(13,34,29,.49) 47%,rgba(13,34,29,.22) 100%)}
+.arista-hero-cover:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,34,29,.72) 0%,rgba(13,34,29,.56) 60%,rgba(13,34,29,.22) 100%)}
 .arista-hero-copy{position:relative;width:min(100%,780px)}
 .arista-hero-cover h1,.arista-hero-cover p{color:#F8F5EF}
 .arista-hero-cover .eyebrow{color:#E8AA90}
 .arista-hero-cover h1{max-width:800px}
-.arista-hero-answer{display:block;margin-top:.18em;font-size:.84em}
+.arista-hero-answer{display:block;margin-top:clamp(12px,1.7vw,28px);font-size:.84em;color:#ffb18e}
 .arista-service-layout{grid-template-columns:1.05fr 1fr;gap:clamp(36px,5vw,80px);align-items:center}
 .arista-service-gallery{position:relative;width:100%;height:clamp(460px,48vw,640px);overflow:hidden;background:#D6D8CE}
 .arista-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;opacity:0;transition:opacity 1.3s ease-in-out;pointer-events:none}
@@ -27,10 +27,12 @@ gtag('config', 'AW-18496498958');
 .arista-slide:nth-child(3){object-position:50% 56%}
 .arista-slide:nth-child(4){object-position:50% 50%}
 .arista-slide:nth-child(5){object-position:50% 55%}
+@media(max-width:1000px){
+ .arista-hero-cover:before{background:linear-gradient(0deg,rgba(13,34,29,.70),rgba(13,34,29,.63) 55%,rgba(13,34,29,.36))}
+}
 @media(max-width:760px){
  .wrap.hero.arista-hero-cover{min-height:calc(100svh - 62px);padding:56px 17px 66px;align-items:center}
  .arista-hero-photo{object-position:51% 50%}
- .arista-hero-cover:before{background:linear-gradient(0deg,rgba(13,34,29,.67),rgba(13,34,29,.32) 70%,rgba(13,34,29,.3))}
  .arista-hero-cover h1{font-size:clamp(43px,12.7vw,60px)}
  .arista-service-layout{grid-template-columns:1fr;gap:26px}
  .arista-service-gallery{width:100%;height:auto;aspect-ratio:4/5;min-height:0}
