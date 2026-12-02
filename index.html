@@ -131,42 +131,57 @@ footer .arista-footer-contact a:hover,footer .arista-footer-contact a:focus-visi
 
 /* Colaboración con corredoras y propietarios. */
 #colaboraciones {
-  padding: clamp(48px, 6vw, 80px) 0;
+  position: relative;
+  isolation: isolate;
+  padding: clamp(54px, 7vw, 96px) 0;
   scroll-margin-top: 72px;
 }
-.arista-collaboration {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
-  align-items: start;
-  gap: clamp(32px, 6vw, 88px);
+.arista-collaboration-photo,
+#colaboraciones::before {
+  position: absolute;
+  inset: 0;
+}
+.arista-collaboration-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  z-index: -2;
+}
+#colaboraciones::before {
+  content: "";
+  background: linear-gradient(90deg, rgba(13, 34, 29, .87) 0%, rgba(13, 34, 29, .75) 60%, rgba(13, 34, 29, .22) 100%);
+  z-index: -1;
+}
+.arista-collaboration-copy {
+  max-width: 660px;
 }
 #colaboraciones .section-title {
-  margin: 0;
+  margin: 0 0 22px;
   font-size: clamp(34px, 4vw, 56px);
 }
 .arista-collaboration-copy p {
+  max-width: 610px;
   margin: 0 0 16px;
   font-size: 15px;
   line-height: 1.75;
 }
-#colaboraciones .pill {
+#colaboraciones .pill.orange {
+  --orange: #a95037;
   min-height: 44px;
   margin-top: 7px;
-  border-color: var(--cream);
-  background: var(--cream);
 }
-#colaboraciones .pill:hover {
-  background: var(--paper);
-  border-color: var(--paper);
+#colaboraciones .pill.orange:hover {
+  --orange: #96462f;
+  opacity: 1;
 }
 #colaboraciones .pill:focus-visible {
   outline: 2px solid var(--cream);
   outline-offset: 4px;
 }
-@media (max-width: 760px) {
-  .arista-collaboration {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+@media (max-width: 1000px) {
+  #colaboraciones::before {
+    background: linear-gradient(180deg, rgba(13, 34, 29, .75) 0%, rgba(13, 34, 29, .82) 65%, rgba(13, 34, 29, .74) 100%);
   }
 }
 
@@ -251,12 +266,13 @@ document.querySelectorAll('#situaciones .arista-case').forEach(function(caseItem
 });
 </script><section id="procedimiento"><div class="wrap"><div class="eyebrow">Cómo trabajamos</div><h2 class="section-title">Te acompañamos en el camino.</h2><p class="lead">Durante el proceso, sabes en qué etapa está tu caso, qué ocurrió y qué viene después.</p><div class="steps"><div class="step"><div class="num">01</div><h3>Revisamos</h3><p>Analizamos tu situación y los antecedentes de tu arriendo.</p></div><div class="step"><div class="num">02</div><h3>Definimos</h3><p>Te explicamos cómo podemos proceder, qué necesitamos y cuáles serán los costos antes de comenzar.</p></div><div class="step"><div class="num">03</div><h3>Iniciamos</h3><p>Con los antecedentes completos, preparamos y presentamos la demanda.</p></div><div class="step"><div class="num">04</div><h3>Informamos</h3><p>Ante cada avance relevante, te contamos qué ocurrió y cuál es el siguiente paso.</p></div><div class="step"><div class="num">05</div><h3>Recuperas tu propiedad</h3><p>El procedimiento busca obtener la restitución del inmueble cuando corresponda.</p></div></div><div style="margin-top:48px"><a class="pill orange" href="#contacto">Cuéntanos tu caso →</a></div></div></section>
 <section id="colaboraciones" class="dark" aria-labelledby="titulo-colaboraciones">
-  <div class="wrap arista-collaboration">
-    <h2 class="section-title" id="titulo-colaboraciones">Respaldo jurídico para corredoras y propietarios con varias propiedades</h2>
+  <img class="arista-collaboration-photo" src="/recursos/assets/02.jpg" alt="" width="2048" height="1183" loading="lazy" decoding="async">
+  <div class="wrap">
     <div class="arista-collaboration-copy">
+      <h2 class="section-title" id="titulo-colaboraciones">Respaldo jurídico para corredoras y propietarios con varias propiedades</h2>
       <p>Si administras arriendos para terceros o tienes varias propiedades arrendadas, en ARISTA podemos acordar una forma de trabajo para casos de rentas impagas y recuperación de inmuebles.</p>
       <p>Definimos contigo qué antecedentes reunir, cómo derivar cada caso, quién contrata la asesoría y cómo se informan los avances. Así, cuando surge un problema, ya sabes a quién acudir y cómo partir.</p>
-      <a class="pill" href="https://wa.me/56961194987?text=Hola%2C%20me%20gustar%C3%ADa%20conversar%20con%20ARISTA%20sobre%20un%20acuerdo%20de%20colaboraci%C3%B3n%20para%20casos%20de%20arriendo." target="_blank" rel="noopener" data-contact="colaboracion">Conversemos sobre un acuerdo</a>
+      <a class="pill orange" href="https://wa.me/56961194987?text=Hola%2C%20me%20gustar%C3%ADa%20conversar%20con%20ARISTA%20sobre%20un%20acuerdo%20de%20colaboraci%C3%B3n%20para%20casos%20de%20arriendo." target="_blank" rel="noopener" data-contact="colaboracion">Conversemos sobre un acuerdo</a>
     </div>
   </div>
 </section>
