@@ -248,7 +248,7 @@
     </div>
   </footer>
 
-  <dialog class="quote-dialog" id="quote-dialog" aria-labelledby="quote-title">
+  <dialog class="quote-dialog" id="quote-dialog" aria-labelledby="quote-title" closedby="any">
     <div class="quote-header">
       <h2 id="quote-title">Solicita una cotización</h2>
       <button class="quote-close" type="button" aria-label="Cerrar formulario">×</button>
@@ -303,6 +303,25 @@
 
     document.getElementById('open-quote').addEventListener('click', () => quoteDialog.showModal());
     quoteDialog.querySelector('.quote-close').addEventListener('click', () => quoteDialog.close());
+
+    if (!('closedBy' in quoteDialog)) {
+      let startedOnBackdrop = false;
+
+      function isBackdrop(event) {
+        if (event.target !== quoteDialog) return false;
+        const { left, right, top, bottom } = quoteDialog.getBoundingClientRect();
+        return event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
+      }
+
+      quoteDialog.addEventListener('pointerdown', (event) => {
+        startedOnBackdrop = isBackdrop(event);
+      });
+      quoteDialog.addEventListener('click', (event) => {
+        if (startedOnBackdrop && isBackdrop(event)) quoteDialog.close();
+        startedOnBackdrop = false;
+      });
+    }
+
     quoteForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (quoteSubmit.disabled || quoteForm.elements.botcheck.checked) return;
