@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Escrituras, contratos y herencias | ARISTA</title>
+  <title>Otros servicios | ARISTA</title>
   <meta name="description" content="Asesoría de ARISTA para redactar escrituras de compraventa, contratos, mandatos, acuerdos y testamentos, y orientar en posesiones efectivas.">
   <link rel="canonical" href="https://somosarista.cl/otros-servicios/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
@@ -32,41 +32,34 @@
     .home-link:hover { text-decoration-color: currentColor; }
 
     .service-stage {
-      --photo: url('/recursos/assets/02.jpg');
-      --photo-position: 50% 62%;
       position: relative;
       isolation: isolate;
       display: grid;
       grid-template-rows: auto 1fr auto;
       min-height: 100svh;
     }
-    .service-stage::before {
-      position: fixed;
-      z-index: -1;
+    .service-photos { position: fixed; z-index: -1; inset: 0; pointer-events: none; }
+    .service-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+    .service-photo.is-visible { opacity: 1; }
+    .service-photo.is-entering { z-index: 1; }
+    .service-photos::after {
+      position: absolute;
+      z-index: 2;
       inset: 0;
       content: '';
       background:
         linear-gradient(105deg, rgba(11, 29, 24, .79), rgba(11, 29, 24, .62) 53%, rgba(11, 29, 24, .46)),
-        linear-gradient(0deg, rgba(9, 23, 19, .34), transparent 70%),
-        var(--photo) var(--photo-position) / cover no-repeat;
+        linear-gradient(0deg, rgba(9, 23, 19, .34), transparent 70%);
     }
-    .service-stage:has(#compraventas[open]) { --photo: url('/recursos/assets/16.jpg'); --photo-position: 50% 60%; }
-    .service-stage:has(#herencias[open]) { --photo: url('/recursos/assets/15-fachada-santiago.jpg'); --photo-position: 50% 44%; }
-    .service-stage:has(#mandatos[open]) { --photo: url('/recursos/assets/10.jpg'); --photo-position: 50% 50%; }
-    .service-stage:has(#arriendos[open]) { --photo: url('/recursos/assets/05.jpg'); --photo-position: 50% 52%; }
-    .service-stage:has(#servidumbres[open]) { --photo: url('/recursos/assets/13.jpg'); --photo-position: 50% 48%; }
-    .service-stage:has(#familia[open]) { --photo: url('/recursos/assets/14.jpg'); --photo-position: 50% 49%; }
 
     .service-content { align-self: center; padding-block: clamp(2.4rem, 7vh, 5.5rem); }
-    h1 { font: 500 clamp(1.05rem, 1.45vw, 1.4rem)/1.35 Poppins, sans-serif; }
-    .intro { max-width: 60ch; margin-top: .55rem; font-size: clamp(.9rem, 1.15vw, 1.03rem); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
     .service-directory {
       display: grid;
       grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
       align-items: start;
       gap: clamp(.55rem, 2.1vh, 1.7rem) clamp(1.5rem, 5vw, 5.25rem);
-      margin-top: clamp(1.7rem, 4.8vh, 3.6rem);
     }
     .service-group summary {
       display: inline-block;
@@ -98,22 +91,29 @@
     .service-panel ul { display: flex; flex-direction: column; gap: .24rem; list-style: none; padding: 0; margin-top: .7rem; }
     .service-panel li { font-size: 1rem; line-height: 1.45; }
 
-    .site-footer .wrap { display: flex; justify-content: flex-end; align-items: center; min-height: 5.65rem; border-top: 1px solid var(--rule); }
-    .service-contact { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 3rem; padding: .65rem 1.2rem; text-align: center; font-size: .92rem; font-weight: 500; text-decoration: none; border-radius: 3rem; color: #fff; background: var(--terracotta); }
+    .site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; min-height: 5.65rem; padding-block: .75rem; border-top: 1px solid var(--rule); }
+    .photo-control { min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: .78rem; cursor: pointer; }
+    .photo-control:hover { text-decoration: underline; text-underline-offset: .25em; }
+    .service-contact { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 3rem; margin-inline-start: auto; padding: .65rem 1.2rem; text-align: center; font-size: .92rem; font-weight: 500; text-decoration: none; border-radius: 3rem; color: #fff; background: var(--terracotta); }
     .service-contact:hover { background: #8d3f29; }
 
     @media (max-width: 52rem) {
       .wrap { width: min(100% - 2.5rem, 39rem); }
       .site-header .wrap { min-height: 4.2rem; }
-      .service-stage::before { background: linear-gradient(140deg, rgba(11, 29, 24, .69), rgba(11, 29, 24, .82) 85%), var(--photo) var(--photo-position) / cover no-repeat; }
+      .service-photos::after { background: linear-gradient(140deg, rgba(11, 29, 24, .69), rgba(11, 29, 24, .82) 85%); }
       .service-directory { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
       .service-group summary { font-size: clamp(1.9rem, 8vw, 3.1rem); }
       .service-panel li { font-size: .94rem; }
-      .site-footer .wrap { justify-content: flex-start; min-height: 5rem; }
+      .site-footer .wrap { min-height: 5rem; }
+      .service-contact { margin-inline-start: 0; }
     }
   </style>
 </head>
 <body class="service-stage">
+  <div class="service-photos" aria-hidden="true">
+    <img class="service-photo is-visible" src="/recursos/assets/02.jpg" alt="" style="object-position: 50% 62%" fetchpriority="high" decoding="async">
+    <img class="service-photo" src="/recursos/assets/02.jpg" alt="" decoding="async">
+  </div>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>ARISTA</a>
@@ -122,9 +122,7 @@
   </header>
 
   <main class="service-content wrap">
-    <h1>Escrituras, contratos y herencias</h1>
-    <p class="intro">Asesoría para comprar, vender, administrar o heredar un inmueble.</p>
-
+    <h1 class="visually-hidden">Otros servicios de ARISTA</h1>
     <section class="service-directory" aria-label="Áreas de asesoría">
       <details class="service-group" id="compraventas" name="area">
         <summary>Compraventas</summary>
@@ -203,10 +201,80 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <button class="photo-control" type="button" hidden>Pausar fotos</button>
       <a class="service-contact" href="https://wa.me/56961194987?text=Hola%2C%20llegu%C3%A9%20desde%20Otros%20servicios%20de%20ARISTA%20y%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Cuéntanos qué necesitas resolver por WhatsApp">
         Cuéntanos qué necesitas resolver <span aria-hidden="true">→</span>
       </a>
     </div>
   </footer>
+  <script>
+    let [currentPhoto, nextPhoto] = document.querySelectorAll('.service-photo');
+    const photos = [
+      [currentPhoto.getAttribute('src'), currentPhoto.style.objectPosition],
+      ['/recursos/assets/16.jpg', '50% 60%'],
+      ['/recursos/assets/10.jpg', '50% 50%'],
+      ['/recursos/assets/15-fachada-santiago.jpg', '50% 44%'],
+      ['/recursos/assets/05.jpg', '50% 52%'],
+      ['/recursos/assets/13.jpg', '50% 48%'],
+      ['/recursos/assets/14.jpg', '50% 49%'],
+    ];
+    const control = document.querySelector('.photo-control');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let playing = !reducedMotion.matches;
+    let photoIndex = 0;
+    let changingPhoto = false;
+    let rotationTimer;
+
+    async function rotatePhoto() {
+      if (changingPhoto || !playing || document.hidden) return;
+
+      changingPhoto = true;
+      const incoming = nextPhoto;
+      photoIndex = (photoIndex + 1) % photos.length;
+      const [source, position] = photos[photoIndex];
+      incoming.src = source;
+      incoming.style.objectPosition = position;
+
+      try {
+        await incoming.decode();
+        if (!playing || document.hidden) return;
+
+        incoming.classList.add('is-entering');
+        const fade = incoming.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: reducedMotion.matches ? 0 : 1100,
+          easing: 'ease-in-out',
+          fill: 'forwards',
+        });
+        await fade.finished;
+        incoming.classList.add('is-visible');
+        currentPhoto.classList.remove('is-visible');
+        fade.cancel();
+        [currentPhoto, nextPhoto] = [incoming, currentPhoto];
+      } catch {
+        // Keep the current photo visible if the next image cannot be loaded.
+      } finally {
+        incoming.classList.remove('is-entering');
+        changingPhoto = false;
+      }
+    }
+
+    function updateRotation() {
+      window.clearInterval(rotationTimer);
+      control.textContent = playing ? 'Pausar fotos' : 'Reanudar fotos';
+      if (playing && !document.hidden) rotationTimer = window.setInterval(rotatePhoto, 7000);
+    }
+
+    control.addEventListener('click', () => {
+      playing = !playing;
+      updateRotation();
+    });
+    reducedMotion.addEventListener('change', () => {
+      playing = !reducedMotion.matches;
+      updateRotation();
+    });
+    document.addEventListener('visibilitychange', updateRotation);
+    control.hidden = false;
+    updateRotation();
+  </script>
 </body>
 </html>
