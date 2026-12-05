@@ -12,11 +12,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --green: #173f34;
       --cream: #f2f2ed;
-      --paper: #fafaf6;
       --terracotta: #a64f35;
       --terracotta-light: #f3ad8c;
+      --rule: rgba(242, 242, 237, .5);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -25,198 +24,189 @@
     a { color: inherit; }
     :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 
-    .wrap { width: min(100% - clamp(2.5rem, 11vw, 13rem), 86rem); margin-inline: auto; }
-    .site-header { color: var(--green); background: var(--cream); }
-    .site-header .wrap { min-height: 4.45rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .wrap { width: min(100% - clamp(2.5rem, 12vw, 13rem), 88rem); margin-inline: auto; }
+    .site-header .wrap { min-height: 4.65rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--rule); }
     .brand { display: inline-flex; align-items: center; gap: .65rem; font: 400 1.4rem/1 Lora, Georgia, serif; letter-spacing: .19em; text-decoration: none; }
-    .brand img { width: 1.6rem; height: 1.6rem; }
+    .brand-mark { width: 1.6rem; height: 1.6rem; background: currentColor; mask: url('/favicon.svg') center / contain no-repeat; }
     .home-link { font-size: .88rem; text-underline-offset: .3em; text-decoration-color: transparent; }
     .home-link:hover { text-decoration-color: currentColor; }
 
     .service-stage {
-      --photo: url('/recursos/assets/16.jpg');
-      --photo-position: 50% 60%;
+      --photo: url('/recursos/assets/02.jpg');
+      --photo-position: 50% 62%;
       position: relative;
       isolation: isolate;
-      min-height: calc(100svh - 4.45rem);
-      padding-block: clamp(2.5rem, 5.2vh, 4.25rem) clamp(2.5rem, 5vh, 4rem);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 100svh;
     }
     .service-stage::before {
-      position: absolute;
+      position: fixed;
       z-index: -1;
       inset: 0;
       content: '';
       background:
-        linear-gradient(90deg, rgba(11, 29, 24, .92) 0%, rgba(11, 29, 24, .76) 46%, rgba(11, 29, 24, .35) 100%),
-        linear-gradient(0deg, rgba(9, 23, 19, .5), transparent 60%),
+        linear-gradient(105deg, rgba(11, 29, 24, .79), rgba(11, 29, 24, .62) 53%, rgba(11, 29, 24, .46)),
+        linear-gradient(0deg, rgba(9, 23, 19, .34), transparent 70%),
         var(--photo) var(--photo-position) / cover no-repeat;
     }
+    .service-stage:has(#compraventas[open]) { --photo: url('/recursos/assets/16.jpg'); --photo-position: 50% 60%; }
     .service-stage:has(#herencias[open]) { --photo: url('/recursos/assets/15-fachada-santiago.jpg'); --photo-position: 50% 44%; }
     .service-stage:has(#mandatos[open]) { --photo: url('/recursos/assets/10.jpg'); --photo-position: 50% 50%; }
     .service-stage:has(#arriendos[open]) { --photo: url('/recursos/assets/05.jpg'); --photo-position: 50% 52%; }
     .service-stage:has(#servidumbres[open]) { --photo: url('/recursos/assets/13.jpg'); --photo-position: 50% 48%; }
     .service-stage:has(#familia[open]) { --photo: url('/recursos/assets/14.jpg'); --photo-position: 50% 49%; }
 
-    h1 { font: 400 clamp(2.8rem, 5.2vw, 4.8rem)/1.04 Lora, Georgia, serif; letter-spacing: -.052em; text-wrap: balance; }
-    .intro { max-width: 58ch; margin-top: 1.15rem; color: var(--cream); font-size: clamp(.95rem, 1.3vw, 1.08rem); }
+    .service-content { align-self: center; padding-block: clamp(2.4rem, 7vh, 5.5rem); }
+    h1 { font: 500 clamp(1.05rem, 1.45vw, 1.4rem)/1.35 Poppins, sans-serif; }
+    .intro { max-width: 60ch; margin-top: .55rem; font-size: clamp(.9rem, 1.15vw, 1.03rem); }
 
     .service-directory {
-      --panel-width: min(43%, 32rem);
-      position: relative;
-      margin-top: clamp(1.9rem, 5vh, 3.35rem);
-      min-height: 29rem;
-      padding-right: calc(var(--panel-width) + clamp(2rem, 6vw, 6rem));
+      display: grid;
+      grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+      align-items: start;
+      gap: clamp(.55rem, 2.1vh, 1.7rem) clamp(1.5rem, 5vw, 5.25rem);
+      margin-top: clamp(1.7rem, 4.8vh, 3.6rem);
     }
-    .service-group { border-bottom: 1px solid rgba(242, 242, 237, .38); }
-    .service-group:first-child { border-top: 1px solid rgba(242, 242, 237, .38); }
     .service-group summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: .6rem;
-      min-height: 3.62rem;
-      padding-block: .7rem;
+      display: inline-block;
+      min-height: 2.75rem;
+      padding-block: .12em;
       list-style: none;
       cursor: pointer;
-      font: 400 clamp(1.32rem, 2.5vw, 2.25rem)/1.14 Lora, Georgia, serif;
-      letter-spacing: -.032em;
+      font: 400 clamp(2.35rem, 4.25vw, 4.4rem)/1.07 Lora, Georgia, serif;
+      letter-spacing: -.049em;
     }
     .service-group summary::-webkit-details-marker { display: none; }
     .service-group summary::after {
-      flex: 0 0 auto;
-      width: 1.35em;
-      text-align: right;
-      font: 400 .89em/1 Poppins, sans-serif;
-      content: '+';
+      margin-inline-start: .55em;
+      color: var(--terracotta-light);
+      font: 500 .41em/1 Poppins, sans-serif;
+      vertical-align: .26em;
+      content: '+' / '';
     }
     .service-group[open] summary, .service-group summary:hover { color: var(--terracotta-light); }
-    .service-group[open] summary::after { content: '−'; }
+    .service-group[open] summary::after { content: '−' / ''; }
 
     .service-panel {
-      position: absolute;
-      inset: 0 0 auto auto;
-      width: var(--panel-width);
-      padding: clamp(1.35rem, 3vw, 2.6rem);
-      background: var(--paper);
-      color: var(--green);
-      border-top: .26rem solid var(--terracotta);
+      max-width: 34rem;
+      margin-block: .55rem 1rem;
+      padding: .15rem 0 .2rem 1rem;
+      border-left: 2px solid var(--terracotta-light);
     }
-    .service-panel p { font: 400 clamp(1.25rem, 1.9vw, 1.7rem)/1.25 Lora, Georgia, serif; letter-spacing: -.025em; }
-    .service-panel ul { list-style: none; padding: 0; margin-top: .95rem; }
-    .service-panel li { padding-block: .39rem; border-top: 1px solid rgba(23, 63, 52, .17); font-size: .91rem; line-height: 1.45; }
+    .service-panel p { font-size: .88rem; line-height: 1.55; }
+    .service-panel ul { display: flex; flex-direction: column; gap: .24rem; list-style: none; padding: 0; margin-top: .7rem; }
+    .service-panel li { font-size: 1rem; line-height: 1.45; }
 
-    .service-contact { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 3rem; margin-top: clamp(1.8rem, 4vh, 2.8rem); padding: .65rem 1.2rem; text-align: center; font-size: .92rem; font-weight: 500; text-decoration: none; border-radius: 3rem; color: #fff; background: var(--terracotta); }
+    .site-footer .wrap { display: flex; justify-content: flex-end; align-items: center; min-height: 5.65rem; border-top: 1px solid var(--rule); }
+    .service-contact { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 3rem; padding: .65rem 1.2rem; text-align: center; font-size: .92rem; font-weight: 500; text-decoration: none; border-radius: 3rem; color: #fff; background: var(--terracotta); }
     .service-contact:hover { background: #8d3f29; }
 
-    @media (max-width: 58rem) {
-      .wrap { width: min(100% - clamp(2.25rem, 8vw, 7rem), 39rem); }
-      .service-stage::before { background: linear-gradient(180deg, rgba(11, 29, 24, .83) 0%, rgba(11, 29, 24, .89) 62%, rgba(11, 29, 24, .91) 100%), var(--photo) var(--photo-position) / cover no-repeat; }
-      h1 { font-size: clamp(2.75rem, 7.2vw, 4.15rem); }
-      .service-directory { padding-right: 0; min-height: 0; }
-      .service-group summary { font-size: clamp(1.35rem, 4.8vw, 1.9rem); }
-      .service-panel { position: static; width: auto; margin-bottom: .9rem; padding: 1.15rem; }
-      .service-panel li { font-size: .89rem; }
+    @media (max-width: 52rem) {
+      .wrap { width: min(100% - 2.5rem, 39rem); }
+      .site-header .wrap { min-height: 4.2rem; }
+      .service-stage::before { background: linear-gradient(140deg, rgba(11, 29, 24, .69), rgba(11, 29, 24, .82) 85%), var(--photo) var(--photo-position) / cover no-repeat; }
+      .service-directory { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+      .service-group summary { font-size: clamp(1.9rem, 8vw, 3.1rem); }
+      .service-panel li { font-size: .94rem; }
+      .site-footer .wrap { justify-content: flex-start; min-height: 5rem; }
     }
   </style>
 </head>
-<body>
+<body class="service-stage">
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">ARISTA</a>
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>ARISTA</a>
       <a class="home-link" href="/"><span aria-hidden="true">←</span> Volver al inicio</a>
     </div>
   </header>
 
-  <main class="service-stage">
+  <main class="service-content wrap">
+    <h1>Escrituras, contratos y herencias</h1>
+    <p class="intro">Asesoría para comprar, vender, administrar o heredar un inmueble.</p>
+
+    <section class="service-directory" aria-label="Áreas de asesoría">
+      <details class="service-group" id="compraventas" name="area">
+        <summary>Compraventas</summary>
+        <div class="service-panel">
+          <p>Documentos para comprar, vender o formalizar otros acuerdos sobre un inmueble.</p>
+          <ul>
+            <li>Promesa de compraventa</li>
+            <li>Compraventa de inmuebles</li>
+            <li>Compraventa con usufructo</li>
+            <li>Compraventa con alzamiento de hipoteca</li>
+            <li>Resiliación de compraventa</li>
+            <li>Dación en pago de inmuebles</li>
+            <li>Documentos para fusión de inmuebles</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="service-group" id="herencias" name="area">
+        <summary>Herencias y comunidades</summary>
+        <div class="service-panel">
+          <p>Asesoría para tramitar una herencia, acordar una adjudicación o preparar un testamento.</p>
+          <ul>
+            <li>Posesiones efectivas</li>
+            <li>Cesión de derechos hereditarios</li>
+            <li>Liquidación de comunidad y adjudicación</li>
+            <li>Redacción de testamentos</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="service-group" id="mandatos" name="area">
+        <summary>Mandatos</summary>
+        <div class="service-panel">
+          <p>Si alguien va a vender o administrar un inmueble en tu nombre, te ayudamos a precisar qué gestiones quieres encargarle.</p>
+          <ul>
+            <li>Mandato especial para vender</li>
+            <li>Mandato especial de administración</li>
+            <li>Delegación de administración</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="service-group" id="arriendos" name="area">
+        <summary>Arriendos y concesiones</summary>
+        <div class="service-panel">
+          <p>Redactamos el contrato a partir de las condiciones de uso, plazo y pago que acuerden las partes.</p>
+          <ul>
+            <li>Contrato de arrendamiento con opción de compra</li>
+            <li>Contrato de concesión</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="service-group" id="servidumbres" name="area">
+        <summary>Servidumbres</summary>
+        <div class="service-panel">
+          <p>Si necesitas formalizar un derecho sobre un inmueble o corregir una escritura, partimos revisando los documentos existentes.</p>
+          <ul>
+            <li>Constitución de servidumbres</li>
+            <li>Escrituras de aclaración y rectificación</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="service-group" id="familia" name="area">
+        <summary>Acuerdos de familia</summary>
+        <div class="service-panel">
+          <p>Preparamos documentos para formalizar acuerdos de familia y tratar asuntos relativos a bien familiar.</p>
+          <ul>
+            <li>Redacción de acuerdos completos y suficientes</li>
+            <li>Documentos relativos a bien familiar</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer class="site-footer">
     <div class="wrap">
-      <h1>Escrituras, contratos y herencias</h1>
-      <p class="intro">Asesoría para comprar, vender, administrar o heredar un inmueble.</p>
-
-      <section class="service-directory" aria-label="Áreas de asesoría">
-        <details class="service-group" id="compraventas" name="area" open>
-          <summary>Compraventas y otras operaciones</summary>
-          <div class="service-panel">
-            <p>Documentos para comprar, vender o formalizar otros acuerdos sobre un inmueble.</p>
-            <ul>
-              <li>Promesa de compraventa</li>
-              <li>Compraventa de inmuebles</li>
-              <li>Compraventa con usufructo</li>
-              <li>Compraventa con alzamiento de hipoteca</li>
-              <li>Resiliación de compraventa</li>
-              <li>Dación en pago de inmuebles</li>
-              <li>Documentos para fusión de inmuebles</li>
-            </ul>
-          </div>
-        </details>
-
-        <details class="service-group" id="herencias" name="area">
-          <summary>Herencias y comunidades</summary>
-          <div class="service-panel">
-            <p>Asesoría para tramitar una herencia, acordar una adjudicación o preparar un testamento.</p>
-            <ul>
-              <li>Posesiones efectivas</li>
-              <li>Cesión de derechos hereditarios</li>
-              <li>Liquidación de comunidad y adjudicación</li>
-              <li>Redacción de testamentos</li>
-            </ul>
-          </div>
-        </details>
-
-        <details class="service-group" id="mandatos" name="area">
-          <summary>Mandatos y representación</summary>
-          <div class="service-panel">
-            <p>Si alguien va a vender o administrar un inmueble en tu nombre, te ayudamos a precisar qué gestiones quieres encargarle.</p>
-            <ul>
-              <li>Mandato especial para vender</li>
-              <li>Mandato especial de administración</li>
-              <li>Delegación de administración</li>
-            </ul>
-          </div>
-        </details>
-
-        <details class="service-group" id="arriendos" name="area">
-          <summary>Arriendos y concesiones</summary>
-          <div class="service-panel">
-            <p>Redactamos el contrato a partir de las condiciones de uso, plazo y pago que acuerden las partes.</p>
-            <ul>
-              <li>Contrato de arrendamiento con opción de compra</li>
-              <li>Contrato de concesión</li>
-            </ul>
-          </div>
-        </details>
-
-        <details class="service-group" id="servidumbres" name="area">
-          <summary>Servidumbres y rectificaciones</summary>
-          <div class="service-panel">
-            <p>Si necesitas formalizar un derecho sobre un inmueble o corregir una escritura, partimos revisando los documentos existentes.</p>
-            <ul>
-              <li>Constitución de servidumbres</li>
-              <li>Escrituras de aclaración y rectificación</li>
-            </ul>
-          </div>
-        </details>
-
-        <details class="service-group" id="familia" name="area">
-          <summary>Acuerdos de familia</summary>
-          <div class="service-panel">
-            <p>Preparamos documentos para formalizar acuerdos de familia y tratar asuntos relativos a bien familiar.</p>
-            <ul>
-              <li>Redacción de acuerdos completos y suficientes</li>
-              <li>Documentos relativos a bien familiar</li>
-            </ul>
-          </div>
-        </details>
-      </section>
-
-      <a class="service-contact" href="https://wa.me/56961194987?text=Hola%2C%20llegu%C3%A9%20desde%20Otros%20servicios%20de%20ARISTA%20y%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener">
+      <a class="service-contact" href="https://wa.me/56961194987?text=Hola%2C%20llegu%C3%A9%20desde%20Otros%20servicios%20de%20ARISTA%20y%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Cuéntanos qué necesitas resolver por WhatsApp">
         Cuéntanos qué necesitas resolver <span aria-hidden="true">→</span>
       </a>
     </div>
-  </main>
-  <script>
-    if (window.matchMedia('(max-width: 58rem)').matches) {
-      document.getElementById('compraventas').open = false;
-    }
-  </script>
+  </footer>
 </body>
 </html>
