@@ -112,9 +112,28 @@
       .hover-menu .opens-above .service-panel { top: auto; bottom: 100%; }
     }
 
-    .site-footer .wrap { display: flex; align-items: center; min-height: 5.65rem; padding-block: .75rem; border-top: 1px solid var(--rule); }
-    .service-contact { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 3rem; margin-inline-start: auto; padding: .65rem 1.2rem; text-align: center; font-size: .92rem; font-weight: 500; text-decoration: none; border-radius: 3rem; color: #fff; background: var(--terracotta); }
-    .service-contact:hover { background: #8d3f29; }
+    .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .65rem 1.45rem; min-height: 5.65rem; padding-block: .75rem; border-top: 1px solid var(--rule); }
+    .whatsapp-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .88rem; text-underline-offset: .3em; }
+    .service-contact, .quote-submit { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 3rem; padding: .65rem 1.2rem; border: 0; border-radius: 3rem; color: #fff; background: var(--terracotta); font: 500 .92rem/1.4 Poppins, sans-serif; text-align: center; cursor: pointer; }
+    .service-contact:hover, .quote-submit:hover { background: #8d3f29; }
+    .quote-submit:disabled { opacity: .75; cursor: wait; }
+
+    .quote-dialog { width: min(36rem, 100% - 1.5rem); max-height: calc(100dvh - 1.5rem); padding: clamp(1.3rem, 4vw, 2.35rem); border: 0; border-top: .25rem solid var(--terracotta); background: var(--cream); color: #173f34; }
+    .quote-dialog::backdrop { background: rgba(10, 26, 21, .73); }
+    html:has(.quote-dialog[open]) { overflow: hidden; }
+    .quote-header { display: flex; align-items: flex-start; justify-content: space-between; gap: .9rem; }
+    .quote-header h2 { margin: .22rem 0 0; font: 400 clamp(1.9rem, 5vw, 2.55rem)/1.09 Lora, Georgia, serif; letter-spacing: -.035em; }
+    .quote-close { flex-shrink: 0; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: 400 1.65rem/1 Poppins, sans-serif; cursor: pointer; }
+    .quote-close:hover { background: rgba(23, 63, 52, .07); }
+    .quote-intro { margin-block: .7rem 1.3rem; font-size: .9rem; }
+    .quote-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .95rem; }
+    .quote-message { grid-column: 1 / -1; }
+    .quote-fields label { display: block; margin-bottom: .3rem; font-size: .84rem; font-weight: 500; }
+    .quote-fields input, .quote-fields select, .quote-fields textarea { width: 100%; min-height: 2.85rem; padding: .6rem .65rem; border: 1px solid #82958d; border-radius: .2rem; background: #fafaf6; color: #173f34; font: 400 1rem/1.4 Poppins, sans-serif; }
+    .quote-fields textarea { display: block; resize: vertical; }
+    .quote-note { margin-block: 1rem; font-size: .79rem; }
+    .quote-status { font-size: .86rem; }
+    .quote-status:not(:empty) { margin-top: .9rem; }
 
     @media (max-width: 52rem) {
       .wrap { width: min(100% - 2.5rem, 39rem); }
@@ -125,9 +144,9 @@
       .service-group summary { display: block; position: relative; padding-inline-end: 1em; font-size: clamp(1.9rem, 8vw, 3.1rem); }
       .service-group summary::after { position: absolute; inset-inline-end: 0; top: 50%; margin: 0; transform: translateY(-50%); }
       .service-panel li { font-size: .94rem; }
-      .site-footer .wrap { min-height: 5rem; }
-      .service-contact { margin-inline-start: 0; }
+      .site-footer .wrap { justify-content: flex-start; min-height: 5rem; }
     }
+    @media (max-width: 32rem) { .quote-fields { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body class="service-stage">
@@ -222,12 +241,99 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <a class="service-contact" href="https://wa.me/56961194987?text=Hola%2C%20llegu%C3%A9%20desde%20Otros%20servicios%20de%20ARISTA%20y%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Cuéntanos qué necesitas resolver por WhatsApp">
-        Cuéntanos qué necesitas resolver <span aria-hidden="true">→</span>
+      <a class="whatsapp-link" href="https://wa.me/56961194987?text=Hola%2C%20llegu%C3%A9%20desde%20Otros%20servicios%20de%20ARISTA%20y%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener">
+        Escríbenos por WhatsApp
       </a>
+      <button class="service-contact" id="open-quote" type="button" aria-haspopup="dialog">Solicitar cotización <span aria-hidden="true">→</span></button>
     </div>
   </footer>
+
+  <dialog class="quote-dialog" id="quote-dialog" aria-labelledby="quote-title">
+    <div class="quote-header">
+      <h2 id="quote-title">Solicita una cotización</h2>
+      <button class="quote-close" type="button" aria-label="Cerrar formulario">×</button>
+    </div>
+    <p class="quote-intro">Cuéntanos qué servicio necesitas y te responderemos por correo.</p>
+    <form action="https://api.web3forms.com/submit" method="post" id="quote-form">
+      <input type="hidden" name="access_key" value="bc90b769-0ad4-4064-bae0-5989e9b93c54">
+      <input type="hidden" name="subject" value="ARISTA · Solicitud de cotización · Otros servicios">
+      <input type="hidden" name="from_name" value="Formulario ARISTA">
+      <input type="checkbox" name="botcheck" hidden tabindex="-1">
+      <div class="quote-fields">
+        <div>
+          <label for="quote-name">Nombre</label>
+          <input id="quote-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+        </div>
+        <div>
+          <label for="quote-email">Correo electrónico</label>
+          <input id="quote-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        </div>
+        <div>
+          <label for="quote-service">Área de servicio</label>
+          <select id="quote-service" name="Servicio" required>
+            <option value="" disabled selected>Elige un área</option>
+            <option>Compraventas</option>
+            <option>Herencias y comunidades</option>
+            <option>Mandatos</option>
+            <option>Arriendos y concesiones</option>
+            <option>Servidumbres</option>
+            <option>Acuerdos de familia</option>
+            <option>No sé qué servicio corresponde</option>
+          </select>
+        </div>
+        <div>
+          <label for="quote-phone">Teléfono (opcional)</label>
+          <input id="quote-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+        </div>
+        <div class="quote-message">
+          <label for="quote-message">¿Qué necesitas cotizar?</label>
+          <textarea id="quote-message" name="message" rows="4" maxlength="2000" required></textarea>
+        </div>
+      </div>
+      <p class="quote-note">Usaremos estos datos para responder tu solicitud.</p>
+      <button class="quote-submit" type="submit">Enviar solicitud</button>
+      <p class="quote-status" role="status" id="quote-status" tabindex="-1"></p>
+    </form>
+  </dialog>
   <script>
+    const quoteDialog = document.getElementById('quote-dialog');
+    const quoteForm = document.getElementById('quote-form');
+    const quoteSubmit = quoteForm.querySelector('[type="submit"]');
+    const quoteStatus = document.getElementById('quote-status');
+
+    document.getElementById('open-quote').addEventListener('click', () => quoteDialog.showModal());
+    quoteDialog.querySelector('.quote-close').addEventListener('click', () => quoteDialog.close());
+    quoteForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (quoteSubmit.disabled || quoteForm.elements.botcheck.checked) return;
+
+      quoteSubmit.disabled = true;
+      quoteSubmit.textContent = 'Enviando…';
+      quoteStatus.textContent = '';
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 20000);
+      try {
+        const response = await fetch(quoteForm.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(quoteForm),
+          signal: controller.signal,
+        });
+        const result = await response.json();
+        if (!response.ok || result.success !== true) throw new Error('Submission not confirmed');
+
+        quoteForm.reset();
+        quoteStatus.textContent = 'Recibimos tu solicitud. Te responderemos por correo.';
+      } catch {
+        quoteStatus.textContent = 'No pudimos confirmar el envío. Puedes intentarlo de nuevo o escribirnos por WhatsApp.';
+      } finally {
+        window.clearTimeout(timeout);
+        quoteSubmit.disabled = false;
+        quoteSubmit.textContent = 'Enviar solicitud';
+        if (quoteDialog.open) quoteStatus.focus();
+      }
+    });
+
     const menu = document.querySelector('.service-directory');
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
     let hoveredGroup;
