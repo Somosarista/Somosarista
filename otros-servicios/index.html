@@ -56,11 +56,12 @@
     .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
     .service-directory {
-      display: grid;
-      grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
-      align-items: start;
-      gap: clamp(.55rem, 2.1vh, 1.7rem) clamp(1.5rem, 5vw, 5.25rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: clamp(.55rem, 2.1vh, 1.7rem) clamp(1.5rem, 4.1vw, 4.5rem);
     }
+    .service-group { min-width: 0; max-width: 100%; }
     .service-group summary {
       display: inline-block;
       min-height: 2.75rem;
@@ -72,9 +73,12 @@
     }
     .service-group summary::-webkit-details-marker { display: none; }
     .service-group summary::after {
+      display: inline-block;
+      width: .85em;
       margin-inline-start: .55em;
       color: var(--terracotta-light);
       font: 500 .41em/1 Poppins, sans-serif;
+      text-align: center;
       vertical-align: .26em;
       content: '+' / '';
     }
@@ -91,9 +95,24 @@
     .service-panel ul { display: flex; flex-direction: column; gap: .24rem; list-style: none; padding: 0; margin-top: .7rem; }
     .service-panel li { font-size: 1rem; line-height: 1.45; }
 
-    .site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; min-height: 5.65rem; padding-block: .75rem; border-top: 1px solid var(--rule); }
-    .photo-control { min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: .78rem; cursor: pointer; }
-    .photo-control:hover { text-decoration: underline; text-underline-offset: .25em; }
+    @media (hover: hover) and (pointer: fine) {
+      .hover-menu .service-group { position: relative; }
+      .hover-menu .service-group[open] { z-index: 1; }
+      .hover-menu .service-panel {
+        position: absolute;
+        top: 100%;
+        left: var(--panel-offset, 0px);
+        width: min(26rem, calc(100vw - 2.5rem));
+        max-height: var(--panel-height, none);
+        overflow-y: auto;
+        margin: 0;
+        padding: .95rem 1.15rem;
+        background: rgba(12, 31, 25, .96);
+      }
+      .hover-menu .opens-above .service-panel { top: auto; bottom: 100%; }
+    }
+
+    .site-footer .wrap { display: flex; align-items: center; min-height: 5.65rem; padding-block: .75rem; border-top: 1px solid var(--rule); }
     .service-contact { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 3rem; margin-inline-start: auto; padding: .65rem 1.2rem; text-align: center; font-size: .92rem; font-weight: 500; text-decoration: none; border-radius: 3rem; color: #fff; background: var(--terracotta); }
     .service-contact:hover { background: #8d3f29; }
 
@@ -101,8 +120,10 @@
       .wrap { width: min(100% - 2.5rem, 39rem); }
       .site-header .wrap { min-height: 4.2rem; }
       .service-photos::after { background: linear-gradient(140deg, rgba(11, 29, 24, .69), rgba(11, 29, 24, .82) 85%); }
-      .service-directory { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
-      .service-group summary { font-size: clamp(1.9rem, 8vw, 3.1rem); }
+      .service-directory { flex-direction: column; gap: .55rem; }
+      .service-group { width: 100%; }
+      .service-group summary { display: block; position: relative; padding-inline-end: 1em; font-size: clamp(1.9rem, 8vw, 3.1rem); }
+      .service-group summary::after { position: absolute; inset-inline-end: 0; top: 50%; margin: 0; transform: translateY(-50%); }
       .service-panel li { font-size: .94rem; }
       .site-footer .wrap { min-height: 5rem; }
       .service-contact { margin-inline-start: 0; }
@@ -201,13 +222,61 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <button class="photo-control" type="button" hidden>Pausar fotos</button>
       <a class="service-contact" href="https://wa.me/56961194987?text=Hola%2C%20llegu%C3%A9%20desde%20Otros%20servicios%20de%20ARISTA%20y%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Cuéntanos qué necesitas resolver por WhatsApp">
         Cuéntanos qué necesitas resolver <span aria-hidden="true">→</span>
       </a>
     </div>
   </footer>
   <script>
+    const menu = document.querySelector('.service-directory');
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let hoveredGroup;
+
+    function positionPanel(group) {
+      if (!canHover.matches || !group.open) return;
+
+      const panel = group.querySelector('.service-panel');
+      panel.style.removeProperty('--panel-height');
+      const anchor = group.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - anchor.bottom;
+      const opensAbove = panel.offsetHeight > spaceBelow - 12 && anchor.top > spaceBelow;
+      const availableHeight = opensAbove ? anchor.top : spaceBelow;
+      const rightOverflow = anchor.left + panel.offsetWidth + 16 - document.documentElement.clientWidth;
+      group.classList.toggle('opens-above', opensAbove);
+      panel.style.setProperty('--panel-height', `${Math.max(80, availableHeight - 12)}px`);
+      panel.style.setProperty('--panel-offset', `${-Math.max(0, rightOverflow)}px`);
+    }
+
+    menu.classList.add('hover-menu');
+    for (const group of menu.querySelectorAll('.service-group')) {
+      const summary = group.querySelector('summary');
+      group.addEventListener('pointerenter', (event) => {
+        if (!canHover.matches || event.pointerType !== 'mouse' || group.open) return;
+        hoveredGroup = group;
+        group.open = true;
+        positionPanel(group);
+      });
+      group.addEventListener('pointerleave', (event) => {
+        if (event.pointerType !== 'mouse' || hoveredGroup !== group) return;
+        group.open = false;
+        hoveredGroup = undefined;
+      });
+      summary.addEventListener('click', (event) => {
+        if (hoveredGroup === group && event.pointerType === 'mouse') event.preventDefault();
+      });
+      group.addEventListener('toggle', () => positionPanel(group));
+    }
+    window.addEventListener('resize', () => {
+      const openGroup = menu.querySelector('details[open]');
+      if (openGroup) positionPanel(openGroup);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      const openGroup = menu.querySelector('details[open]');
+      if (openGroup) openGroup.open = false;
+      hoveredGroup = undefined;
+    });
+
     let [currentPhoto, nextPhoto] = document.querySelectorAll('.service-photo');
     const photos = [
       [currentPhoto.getAttribute('src'), currentPhoto.style.objectPosition],
@@ -218,15 +287,13 @@
       ['/recursos/assets/13.jpg', '50% 48%'],
       ['/recursos/assets/14.jpg', '50% 49%'],
     ];
-    const control = document.querySelector('.photo-control');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let playing = !reducedMotion.matches;
     let photoIndex = 0;
     let changingPhoto = false;
     let rotationTimer;
 
     async function rotatePhoto() {
-      if (changingPhoto || !playing || document.hidden) return;
+      if (changingPhoto || reducedMotion.matches || document.hidden) return;
 
       changingPhoto = true;
       const incoming = nextPhoto;
@@ -237,11 +304,11 @@
 
       try {
         await incoming.decode();
-        if (!playing || document.hidden) return;
+        if (reducedMotion.matches || document.hidden) return;
 
         incoming.classList.add('is-entering');
         const fade = incoming.animate([{ opacity: 0 }, { opacity: 1 }], {
-          duration: reducedMotion.matches ? 0 : 1100,
+          duration: 1100,
           easing: 'ease-in-out',
           fill: 'forwards',
         });
@@ -260,20 +327,11 @@
 
     function updateRotation() {
       window.clearInterval(rotationTimer);
-      control.textContent = playing ? 'Pausar fotos' : 'Reanudar fotos';
-      if (playing && !document.hidden) rotationTimer = window.setInterval(rotatePhoto, 7000);
+      if (!reducedMotion.matches && !document.hidden) rotationTimer = window.setInterval(rotatePhoto, 7000);
     }
 
-    control.addEventListener('click', () => {
-      playing = !playing;
-      updateRotation();
-    });
-    reducedMotion.addEventListener('change', () => {
-      playing = !reducedMotion.matches;
-      updateRotation();
-    });
+    reducedMotion.addEventListener('change', updateRotation);
     document.addEventListener('visibilitychange', updateRotation);
-    control.hidden = false;
     updateRotation();
   </script>
 </body>
