@@ -94,6 +94,9 @@
     .service-panel p { font-size: .88rem; line-height: 1.55; }
     .service-panel ul { display: flex; flex-direction: column; gap: .24rem; list-style: none; padding: 0; margin-top: .7rem; }
     .service-panel li { font-size: 1rem; line-height: 1.45; }
+    .service-option { display: flex; justify-content: space-between; align-items: baseline; gap: .7rem; width: 100%; padding: .25rem 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+    .service-option::after { content: '→' / ''; }
+    .service-option:hover, .service-option:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
 
     @media (hover: hover) and (pointer: fine) {
       .hover-menu .service-group { position: relative; }
@@ -118,7 +121,7 @@
     .service-contact:hover, .quote-submit:hover { background: #8d3f29; }
     .quote-submit:disabled { opacity: .75; cursor: wait; }
 
-    .quote-dialog { width: min(36rem, 100% - 1.5rem); max-height: calc(100dvh - 1.5rem); padding: clamp(1.3rem, 4vw, 2.35rem); border: 0; border-top: .25rem solid var(--terracotta); background: var(--cream); color: #173f34; }
+    .quote-dialog { width: min(36rem, 100% - 1.5rem); max-height: calc(100dvh - 1.5rem); padding: clamp(1.3rem, 4vw, 2.35rem); border: 0; background: var(--cream); color: #173f34; }
     .quote-dialog::backdrop { background: rgba(10, 26, 21, .73); }
     html:has(.quote-dialog[open]) { overflow: hidden; }
     .quote-header { display: flex; align-items: flex-start; justify-content: space-between; gap: .9rem; }
@@ -126,6 +129,12 @@
     .quote-close { flex-shrink: 0; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: 400 1.65rem/1 Poppins, sans-serif; cursor: pointer; }
     .quote-close:hover { background: rgba(23, 63, 52, .07); }
     .quote-intro { margin-block: .7rem 1.3rem; font-size: .9rem; }
+    .quote-direct { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem 1.2rem; margin-block: -.55rem 1.25rem; font-size: .86rem; }
+    .quote-direct a { display: inline-flex; align-items: center; min-height: 2.35rem; overflow-wrap: anywhere; text-underline-offset: .23em; }
+    .quote-navigation:not([hidden]) { display: flex; justify-content: space-between; gap: .75rem; margin-block: 0 1.2rem; border-block: 1px solid rgba(23, 63, 52, .22); }
+    .quote-navigation button { min-height: 2.75rem; padding: .35rem .1rem; border: 0; background: none; color: inherit; font: 500 .84rem/1.35 Poppins, sans-serif; cursor: pointer; }
+    .quote-navigation button:hover:not(:disabled) { text-decoration: underline; text-underline-offset: .23em; }
+    .quote-navigation button:disabled { color: #60726b; cursor: default; }
     .quote-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .95rem; }
     .quote-message { grid-column: 1 / -1; }
     .quote-fields label { display: block; margin-bottom: .3rem; font-size: .84rem; font-weight: 500; }
@@ -169,13 +178,13 @@
         <div class="service-panel">
           <p>Documentos para comprar, vender o formalizar otros acuerdos sobre un inmueble.</p>
           <ul>
-            <li>Promesa de compraventa</li>
-            <li>Compraventa de inmuebles</li>
-            <li>Compraventa con usufructo</li>
-            <li>Compraventa con alzamiento de hipoteca</li>
-            <li>Resiliación de compraventa</li>
-            <li>Dación en pago de inmuebles</li>
-            <li>Documentos para fusión de inmuebles</li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Redactamos el acuerdo previo a la compraventa, dejando por escrito el precio, los plazos y las condiciones para firmar la escritura definitiva.">Promesa de compraventa</button></li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Redactamos la escritura a partir de los antecedentes de la propiedad y lo acordado sobre el precio, el pago y la entrega.">Compraventa de inmuebles</button></li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Preparamos la escritura precisando qué derecho se transfiere y quién podrá usar y disfrutar del inmueble en virtud del usufructo.">Compraventa con usufructo</button></li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Preparamos la escritura considerando la hipoteca vigente y los antecedentes y condiciones del acreedor para su alzamiento.">Compraventa con alzamiento de hipoteca</button></li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Revisamos el estado de la operación y redactamos el acuerdo para dejar sin efecto la compraventa cuando las partes deciden hacerlo de común acuerdo.">Resiliación de compraventa</button></li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Redactamos el acuerdo para entregar un inmueble como pago total o parcial de una deuda, precisando qué monto se cubre y si queda un saldo.">Dación en pago de inmuebles</button></li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Revisamos los antecedentes de los inmuebles que quieres unificar y preparamos los documentos jurídicos que correspondan al trámite.">Documentos para fusión de inmuebles</button></li>
           </ul>
         </div>
       </details>
@@ -185,10 +194,10 @@
         <div class="service-panel">
           <p>Asesoría para tramitar una herencia, acordar una adjudicación o preparar un testamento.</p>
           <ul>
-            <li>Posesiones efectivas</li>
-            <li>Cesión de derechos hereditarios</li>
-            <li>Liquidación de comunidad y adjudicación</li>
-            <li>Redacción de testamentos</li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Revisamos los antecedentes de la herencia y te orientamos en la tramitación de la posesión efectiva, incluyendo los pasos relativos a los inmuebles de la sucesión.">Posesiones efectivas</button></li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Redactamos el contrato de cesión de los derechos que una persona tiene en una herencia, según las condiciones que acuerden las partes.">Cesión de derechos hereditarios</button></li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Preparamos el acuerdo para poner término a una comunidad y dejar por escrito qué bienes se adjudican a cada comunero.">Liquidación de comunidad y adjudicación</button></li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Te ayudamos a plasmar tus decisiones sobre tus bienes en un testamento y a revisar qué disposiciones corresponden a tu situación.">Redacción de testamentos</button></li>
           </ul>
         </div>
       </details>
@@ -198,9 +207,9 @@
         <div class="service-panel">
           <p>Si alguien va a vender o administrar un inmueble en tu nombre, te ayudamos a precisar qué gestiones quieres encargarle.</p>
           <ul>
-            <li>Mandato especial para vender</li>
-            <li>Mandato especial de administración</li>
-            <li>Delegación de administración</li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Redactamos el poder para que otra persona te represente en la venta, identificando el inmueble y las facultades que quieres otorgar.">Mandato especial para vender</button></li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Preparamos el mandato con las facultades que quieras dar para gestionar una propiedad, como administrar un arriendo o firmar documentos por tu cuenta.">Mandato especial de administración</button></li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Redactamos el documento que define qué tareas de administración se encargan a otra persona, por cuánto tiempo y bajo qué condiciones.">Delegación de administración</button></li>
           </ul>
         </div>
       </details>
@@ -210,8 +219,8 @@
         <div class="service-panel">
           <p>Redactamos el contrato a partir de las condiciones de uso, plazo y pago que acuerden las partes.</p>
           <ul>
-            <li>Contrato de arrendamiento con opción de compra</li>
-            <li>Contrato de concesión</li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Preparamos el contrato de arriendo y dejamos por escrito el plazo y las condiciones para que el arrendatario pueda ejercer la opción de compra.">Contrato de arrendamiento con opción de compra</button></li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Redactamos el contrato precisando qué uso se concede, su duración, las condiciones económicas y las obligaciones de las partes.">Contrato de concesión</button></li>
           </ul>
         </div>
       </details>
@@ -221,8 +230,8 @@
         <div class="service-panel">
           <p>Si necesitas formalizar un derecho sobre un inmueble o corregir una escritura, partimos revisando los documentos existentes.</p>
           <ul>
-            <li>Constitución de servidumbres</li>
-            <li>Escrituras de aclaración y rectificación</li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Preparamos el documento para constituir una servidumbre, como una de paso, precisando los inmuebles involucrados y las condiciones de su ejercicio.">Constitución de servidumbres</button></li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Revisamos la escritura original y redactamos el instrumento que aclara o corrige los datos que corresponda precisar.">Escrituras de aclaración y rectificación</button></li>
           </ul>
         </div>
       </details>
@@ -232,8 +241,8 @@
         <div class="service-panel">
           <p>Preparamos documentos para formalizar acuerdos de familia y tratar asuntos relativos a bien familiar.</p>
           <ul>
-            <li>Redacción de acuerdos completos y suficientes</li>
-            <li>Documentos relativos a bien familiar</li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Redactamos el acuerdo entre los cónyuges sobre los asuntos familiares y patrimoniales que correspondan, incluyendo lo relativo a sus hijos cuando sea aplicable.">Redacción de acuerdos completos y suficientes</button></li>
+            <li><button class="service-option" type="button" aria-haspopup="dialog" data-description="Revisamos los antecedentes del inmueble y preparamos los documentos que correspondan para formalizar un acuerdo sobre su calidad de bien familiar.">Documentos relativos a bien familiar</button></li>
           </ul>
         </div>
       </details>
@@ -250,15 +259,25 @@
 
   <dialog class="quote-dialog" id="quote-dialog" aria-labelledby="quote-title" closedby="any">
     <div class="quote-header">
-      <h2 id="quote-title">Solicita una cotización</h2>
+      <h2 id="quote-title" tabindex="-1">Solicita una cotización</h2>
       <button class="quote-close" type="button" aria-label="Cerrar formulario">×</button>
     </div>
     <p class="quote-intro">Cuéntanos qué servicio necesitas y te responderemos por correo.</p>
+    <div class="quote-direct">
+      <a id="quote-whatsapp" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      <a id="quote-email-link" href="mailto:aristaestudiojuridico@gmail.com">aristaestudiojuridico@gmail.com</a>
+    </div>
+    <nav class="quote-navigation" aria-label="Servicios de esta área" hidden>
+      <button id="quote-previous" type="button"><span aria-hidden="true">←</span> Anterior</button>
+      <button id="quote-next" type="button">Siguiente <span aria-hidden="true">→</span></button>
+    </nav>
     <form action="https://api.web3forms.com/submit" method="post" id="quote-form">
       <input type="hidden" name="access_key" value="bc90b769-0ad4-4064-bae0-5989e9b93c54">
       <input type="hidden" name="subject" value="ARISTA · Solicitud de cotización · Otros servicios">
       <input type="hidden" name="from_name" value="Formulario ARISTA">
       <input type="checkbox" name="botcheck" hidden tabindex="-1">
+      <input type="hidden" id="quote-specific-service" name="Servicio" disabled>
+      <input type="hidden" id="quote-specific-area" name="Área" disabled>
       <div class="quote-fields">
         <div>
           <label for="quote-name">Nombre</label>
@@ -268,7 +287,7 @@
           <label for="quote-email">Correo electrónico</label>
           <input id="quote-email" name="email" type="email" autocomplete="email" maxlength="254" required>
         </div>
-        <div>
+        <div id="quote-area-field">
           <label for="quote-service">Área de servicio</label>
           <select id="quote-service" name="Servicio" required>
             <option value="" disabled selected>Elige un área</option>
@@ -296,13 +315,76 @@
     </form>
   </dialog>
   <script>
+    const menu = document.querySelector('.service-directory');
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let hoveredGroup;
+    let activeService = null;
+
     const quoteDialog = document.getElementById('quote-dialog');
     const quoteForm = document.getElementById('quote-form');
     const quoteSubmit = quoteForm.querySelector('[type="submit"]');
     const quoteStatus = document.getElementById('quote-status');
+    const quoteTitle = document.getElementById('quote-title');
+    const quoteIntro = quoteDialog.querySelector('.quote-intro');
+    const quoteArea = document.getElementById('quote-service');
+    const quoteAreaField = document.getElementById('quote-area-field');
+    const specificService = document.getElementById('quote-specific-service');
+    const specificArea = document.getElementById('quote-specific-area');
+    const quoteNavigation = quoteDialog.querySelector('.quote-navigation');
+    const quotePrevious = document.getElementById('quote-previous');
+    const quoteNext = document.getElementById('quote-next');
+    const defaultQuoteTitle = quoteTitle.textContent;
+    const defaultQuoteIntro = quoteIntro.textContent;
+    const defaultQuoteSubject = quoteForm.elements.subject.value;
+    const footerWhatsApp = document.querySelector('.site-footer .whatsapp-link');
+    const quoteWhatsApp = document.getElementById('quote-whatsapp');
+    const quoteEmail = document.getElementById('quote-email-link');
+    const quoteEmailAddress = quoteEmail.getAttribute('href');
 
-    document.getElementById('open-quote').addEventListener('click', () => quoteDialog.showModal());
+    function adjacentService(direction) {
+      return activeService?.closest('li')?.[direction]?.querySelector('.service-option');
+    }
+
+    function showQuote(service) {
+      if (activeService !== service) quoteStatus.textContent = '';
+      activeService = service;
+      const title = service?.textContent.trim();
+      const area = service?.closest('.service-group').querySelector('summary').textContent.trim();
+      const isService = Boolean(service);
+      quoteTitle.textContent = title || defaultQuoteTitle;
+      quoteIntro.textContent = service?.dataset.description || defaultQuoteIntro;
+      quoteAreaField.hidden = isService;
+      quoteArea.disabled = isService;
+      specificService.disabled = specificArea.disabled = !isService;
+      specificService.value = title || '';
+      specificArea.value = area || '';
+      quoteForm.elements.subject.value = isService ? `${defaultQuoteSubject} · ${title}` : defaultQuoteSubject;
+
+      const whatsapp = new URL(footerWhatsApp.href);
+      if (isService) whatsapp.searchParams.set('text', `Hola, quisiera cotizar este servicio de ARISTA: ${title}.`);
+      quoteWhatsApp.href = whatsapp.href;
+      quoteEmail.href = `${quoteEmailAddress}?subject=${encodeURIComponent(quoteForm.elements.subject.value)}`;
+      quoteNavigation.hidden = !isService;
+      quotePrevious.disabled = !adjacentService('previousElementSibling');
+      quoteNext.disabled = !adjacentService('nextElementSibling');
+
+      if (!quoteDialog.open) quoteDialog.showModal();
+      quoteDialog.scrollTop = 0;
+      quoteTitle.focus({ preventScroll: true });
+    }
+
+    document.getElementById('open-quote').addEventListener('click', () => showQuote(null));
     quoteDialog.querySelector('.quote-close').addEventListener('click', () => quoteDialog.close());
+    quoteDialog.addEventListener('close', () => activeService?.focus({ preventScroll: true }));
+    quotePrevious.addEventListener('click', () => showQuote(adjacentService('previousElementSibling')));
+    quoteNext.addEventListener('click', () => showQuote(adjacentService('nextElementSibling')));
+    menu.addEventListener('click', (event) => {
+      const service = event.target.closest('.service-option');
+      if (!service) return;
+
+      hoveredGroup = undefined;
+      showQuote(service);
+    });
 
     if (!('closedBy' in quoteDialog)) {
       let startedOnBackdrop = false;
@@ -326,6 +408,7 @@
       event.preventDefault();
       if (quoteSubmit.disabled || quoteForm.elements.botcheck.checked) return;
 
+      const submittedService = activeService;
       quoteSubmit.disabled = true;
       quoteSubmit.textContent = 'Enviando…';
       quoteStatus.textContent = '';
@@ -341,21 +424,21 @@
         const result = await response.json();
         if (!response.ok || result.success !== true) throw new Error('Submission not confirmed');
 
-        quoteForm.reset();
-        quoteStatus.textContent = 'Recibimos tu solicitud. Te responderemos por correo.';
+        if (activeService === submittedService) {
+          quoteForm.reset();
+          quoteStatus.textContent = 'Recibimos tu solicitud. Te responderemos por correo.';
+        }
       } catch {
-        quoteStatus.textContent = 'No pudimos confirmar el envío. Puedes intentarlo de nuevo o escribirnos por WhatsApp.';
+        if (activeService === submittedService) {
+          quoteStatus.textContent = 'No pudimos confirmar el envío. Puedes intentarlo de nuevo o escribirnos por WhatsApp.';
+        }
       } finally {
         window.clearTimeout(timeout);
         quoteSubmit.disabled = false;
         quoteSubmit.textContent = 'Enviar solicitud';
-        if (quoteDialog.open) quoteStatus.focus();
+        if (quoteDialog.open && activeService === submittedService) quoteStatus.focus();
       }
     });
-
-    const menu = document.querySelector('.service-directory');
-    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
-    let hoveredGroup;
 
     function positionPanel(group) {
       if (!canHover.matches || !group.open) return;
@@ -376,7 +459,7 @@
     for (const group of menu.querySelectorAll('.service-group')) {
       const summary = group.querySelector('summary');
       group.addEventListener('pointerenter', (event) => {
-        if (!canHover.matches || event.pointerType !== 'mouse' || group.open) return;
+        if (!canHover.matches || event.pointerType !== 'mouse' || group.open || quoteDialog.open) return;
         hoveredGroup = group;
         group.open = true;
         positionPanel(group);
@@ -396,7 +479,7 @@
       if (openGroup) positionPanel(openGroup);
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape') return;
+      if (event.key !== 'Escape' || quoteDialog.open) return;
       const openGroup = menu.querySelector('details[open]');
       if (openGroup) openGroup.open = false;
       hoveredGroup = undefined;
