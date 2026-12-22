@@ -48,7 +48,9 @@ html.con-consulta-arista { overflow: hidden; }
   text-wrap: balance;
 }
 #consulta-arista p.consulta-condiciones { font-size: 13px; color: #52635d; }
-#consulta-arista .consulta-accion small { display: none; }
+#consulta-arista :is(.consulta-movil, .consulta-barra, .consulta-foto) { display: none; }
+#consulta-arista #consulta-detalle,
+#consulta-arista #consulta-detalle > div { display: contents; }
 #consulta-arista p {
   margin: 0;
   text-align: center;
@@ -106,30 +108,157 @@ html.con-consulta-arista { overflow: hidden; }
 }
 @media (max-width: 760px), (max-height: 540px) {
   #consulta-arista {
+    --despliegue: 0fr;
+    --margen: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
     width: min(100%, 540px);
     margin: auto auto 0;
-    border-radius: 20px 20px 0 0;
+    border-radius: 22px 22px 0 0;
+    overflow-y: auto;
   }
-  #consulta-arista::backdrop { background: rgba(14, 31, 25, .33); }
+  #consulta-arista::backdrop { background: rgba(14, 31, 25, .26); }
+  #consulta-arista.ampliado { --despliegue: 1fr; }
+  #consulta-arista.ampliado::backdrop { background: rgba(14, 31, 25, .46); }
   #consulta-arista .consulta-interior { display: block; }
+  #consulta-arista .consulta-barra {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #fafaf6;
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+  }
+  #consulta-arista .consulta-tirador {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+    padding: 14px 10px 0;
+    gap: 4px;
+    font: 400 12px/1.4 'Poppins',sans-serif;
+    cursor: grab;
+    position: relative;
+    border-radius: 12px;
+  }
+  #consulta-arista .consulta-tirador::before {
+    content: "";
+    position: absolute;
+    width: 46px;
+    height: 4px;
+    top: 10px;
+    background: #173f345c;
+    border-radius: 4px;
+  }
+  #consulta-arista .consulta-tirador:focus-visible { outline-offset: -4px; }
+  #consulta-arista.ampliado .consulta-tirador svg { transform: rotate(180deg); }
+  #consulta-arista .consulta-salir { left: auto; right: 8px; top: 9px; z-index: 3; }
   #consulta-arista .consulta-texto {
     min-height: 0;
-    gap: 12px;
-    padding: 52px max(20px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    gap: 0;
+    padding: 0 var(--margen) calc(20px + env(safe-area-inset-bottom));
   }
-  #consulta-arista .consulta-marca,
+  #consulta-arista .consulta-marca {
+    position: absolute;
+    left: var(--margen);
+    top: 26px;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    letter-spacing: .18em;
+    z-index: 2;
+    pointer-events: none;
+  }
+  #consulta-arista .consulta-foto,
+  #consulta-arista #consulta-detalle {
+    display: grid;
+    grid-template-rows: var(--despliegue);
+    width: 100%;
+  }
+  #consulta-arista .consulta-foto > div,
+  #consulta-arista #consulta-detalle > div { display: block; min-height: 0; overflow: hidden; }
+  #consulta-arista:not(.ampliado):not(.arrastrando) #consulta-detalle { visibility: hidden; }
+  #consulta-arista .consulta-foto {
+    touch-action: none;
+    width: calc(100% + var(--margen) * 2);
+  }
+  #consulta-arista .consulta-foto > div::before {
+    content: "";
+    display: block;
+    height: clamp(92px, 23vh, 210px);
+    height: clamp(92px, 23dvh, 210px);
+    margin: 7px 0 13px;
+    background: #eeeae0;
+  }
+  #consulta-arista.con-foto .consulta-foto > div::before {
+    background: url("/recursos/assets/termino-del-arriendo-y-restitucion.jpg") 50% 79% / cover no-repeat;
+  }
+  #consulta-arista h2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .55em;
+    font-size: clamp(21px, 6.15vw, 28px);
+    margin: 7px 0 0;
+    line-height: 1.08;
+    touch-action: none;
+    user-select: none;
+    cursor: pointer;
+  }
+  #consulta-arista h2 span:first-child { font-size: 2.45em; letter-spacing: -.065em; color: var(--orange, #C66C4C); }
+  #consulta-arista h2 span:last-child { max-width: 6.55em; text-align: left; letter-spacing: -.035em; }
+  #consulta-arista p { font-size: 14px; line-height: 1.5; margin-top: 15px; }
+  #consulta-arista p.consulta-condiciones { font-size: 12px; margin-top: 10px; }
   #consulta-arista .consulta-seguir,
   #consulta-arista .consulta-escritorio { display: none; }
-  #consulta-arista .consulta-salir { left: auto; right: 6px; top: 4px; }
   #consulta-arista .consulta-accion {
     width: 100%;
-    margin: 0;
+    margin-top: 18px;
     min-height: 58px;
-    font-size: clamp(14px, 4vw, 16px);
-    padding-inline: 12px;
+    font-size: clamp(15px, 4vw, 16px);
+    padding: 12px;
   }
-  #consulta-arista .consulta-accion small { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; }
-  #consulta-arista p { font-size: 13px; line-height: 1.45; }
+  #consulta-arista .consulta-movil { display: block; }
+  #consulta-arista .consulta-movil small { display: block; font-size: 12px; font-weight: 400; }
+  @media (max-height: 540px) and (min-width: 500px) {
+    #consulta-arista { --margen: 14px; width: min(96%, 640px); }
+    #consulta-arista .consulta-texto {
+      display: grid;
+      grid-template-columns: minmax(0, var(--despliegue)) minmax(0, 2fr);
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+    #consulta-arista .consulta-foto {
+      position: relative;
+      grid-area: 1 / 1 / 4 / 2;
+      align-self: stretch;
+      width: auto;
+      overflow: hidden;
+    }
+    #consulta-arista .consulta-foto > div::before {
+      position: absolute;
+      inset: 0 14px 0 0;
+      height: auto;
+      margin: 0;
+      border-radius: 10px;
+    }
+    #consulta-arista h2 { margin: 0; font-size: 21px; }
+    #consulta-arista p { margin-top: 7px; font-size: 13px; line-height: 1.35; }
+    #consulta-arista p.consulta-condiciones { margin-top: 5px; }
+    #consulta-arista .consulta-accion { min-height: 50px; margin-top: 10px; padding: 7px; font-size: 15px; }
+    #consulta-arista .consulta-tirador { height: 47px; padding-top: 9px; }
+    #consulta-arista .consulta-tirador::before { top: 6px; }
+    #consulta-arista .consulta-marca { top: 21px; }
+    #consulta-arista .consulta-salir { top: 2px; }
+    @media (prefers-reduced-motion: no-preference) {
+      #consulta-arista:not(.arrastrando) .consulta-texto { transition: grid-template-columns .28s ease-out; }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #consulta-arista:not(.arrastrando) :is(.consulta-foto, #consulta-detalle) {
+      transition: grid-template-rows .28s ease-out, visibility .28s;
+    }
+    #consulta-arista::backdrop { transition: background-color .25s; }
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   #consulta-arista[open] { animation: consulta-entrada .25s ease-out; }
