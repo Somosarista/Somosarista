@@ -61,8 +61,8 @@ html.con-consulta-arista { overflow: hidden; }
   align-items: center;
   gap: 10px;
   margin-top: 12px;
-  background: #ab5034;
-  color: white;
+  background: var(--orange, #C66C4C);
+  color: var(--paper, #FAFAF6);
   font: 500 15px/1.4 'Poppins', sans-serif;
   text-decoration: none;
   border-radius: 999px;
@@ -95,8 +95,8 @@ html.con-consulta-arista { overflow: hidden; }
 #consulta-arista :focus-visible { outline: 2px solid #173f34; outline-offset: 3px; }
 #consulta-arista .consulta-salir:focus-visible { outline-offset: -5px; outline-width: 1.5px; }
 @media (hover: hover) {
-  #consulta-arista .consulta-accion:hover { background: #93422a; }
-  #consulta-arista button:hover { color: #ab5034; }
+  #consulta-arista .consulta-accion:hover { opacity: .9; }
+  #consulta-arista button:hover { color: var(--orange, #C66C4C); }
 }
 @media (min-width: 761px) and (min-height: 541px) {
   #consulta-arista[open] .consulta-interior::after {
