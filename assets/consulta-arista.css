@@ -1,0 +1,164 @@
+html.con-consulta-arista { overflow: hidden; }
+.con-consulta-arista .whatsapp-float,
+#consulta-arista:not([open]) { display: none; }
+
+#consulta-arista {
+  position: fixed;
+  inset: 0;
+  width: min(850px, 92vw);
+  max-width: none;
+  max-height: 94vh;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  color: #173f34;
+  background: #fafaf6;
+  font: 400 16px/1.5 'Poppins', sans-serif;
+  text-align: center;
+  box-shadow: 0 24px 76px rgba(6, 32, 22, .25);
+  overscroll-behavior: contain;
+}
+#consulta-arista::backdrop { background: rgba(14, 31, 25, .52); }
+#consulta-arista .consulta-interior {
+  position: relative;
+  display: grid;
+  grid-template-columns: 55% 45%;
+}
+#consulta-arista .consulta-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: min(510px, 88vh);
+  padding: 50px clamp(28px, 4vw, 52px) 40px;
+}
+#consulta-arista .consulta-marca {
+  font: 400 21px/1 'Lora', serif;
+  letter-spacing: .22em;
+  padding-left: .22em;
+  margin-bottom: 18px;
+}
+#consulta-arista h2 {
+  font: 400 clamp(34px, 3.5vw, 46px)/1.08 'Lora', serif;
+  letter-spacing: -.04em;
+  color: #173f34;
+  margin: 0;
+  text-wrap: balance;
+}
+#consulta-arista p.consulta-condiciones { font-size: 13px; color: #52635d; }
+#consulta-arista .consulta-accion small { display: none; }
+#consulta-arista p {
+  margin: 0;
+  text-align: center;
+  font: 300 15px/1.6 'Poppins', sans-serif;
+  text-wrap: balance;
+}
+#consulta-arista .consulta-accion {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  background: #ab5034;
+  color: white;
+  font: 500 15px/1.4 'Poppins', sans-serif;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 15px 23px;
+  min-height: 54px;
+}
+#consulta-arista .consulta-accion svg { flex: none; width: 23px; height: 23px; fill: currentColor; }
+#consulta-arista button {
+  background: transparent;
+  border: 0;
+  color: #173f34;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 10px;
+}
+#consulta-arista .consulta-salir {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  display: grid;
+  width: 44px;
+  place-items: center;
+  border-radius: 50%;
+}
+#consulta-arista .consulta-seguir {
+  font: 400 13px/1.5 'Poppins', sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#consulta-arista :focus-visible { outline: 2px solid #173f34; outline-offset: 3px; }
+#consulta-arista .consulta-salir:focus-visible { outline-offset: -5px; outline-width: 1.5px; }
+@media (hover: hover) {
+  #consulta-arista .consulta-accion:hover { background: #93422a; }
+  #consulta-arista button:hover { color: #ab5034; }
+}
+@media (min-width: 761px) and (min-height: 541px) {
+  #consulta-arista[open] .consulta-interior::after {
+    content: "";
+    background: url("/recursos/assets/termino-del-arriendo-y-restitucion.jpg") 50% 58% / cover no-repeat;
+  }
+}
+@media (max-width: 760px), (max-height: 540px) {
+  #consulta-arista {
+    width: min(100%, 540px);
+    margin: auto auto 0;
+    border-radius: 20px 20px 0 0;
+  }
+  #consulta-arista::backdrop { background: rgba(14, 31, 25, .33); }
+  #consulta-arista .consulta-interior { display: block; }
+  #consulta-arista .consulta-texto {
+    min-height: 0;
+    gap: 12px;
+    padding: 52px max(20px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  }
+  #consulta-arista .consulta-marca,
+  #consulta-arista .consulta-seguir,
+  #consulta-arista .consulta-escritorio { display: none; }
+  #consulta-arista .consulta-salir { left: auto; right: 6px; top: 4px; }
+  #consulta-arista .consulta-accion {
+    width: 100%;
+    margin: 0;
+    min-height: 58px;
+    font-size: clamp(14px, 4vw, 16px);
+    padding-inline: 12px;
+  }
+  #consulta-arista .consulta-accion small { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; }
+  #consulta-arista p { font-size: 13px; line-height: 1.45; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #consulta-arista[open] { animation: consulta-entrada .25s ease-out; }
+  @keyframes consulta-entrada {
+    from { transform: translateY(18px); opacity: .4; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
+#volver-consulta-arista[hidden],
+.con-consulta-arista #volver-consulta-arista { display: none; }
+#volver-consulta-arista {
+  position: fixed;
+  left: calc(18px + env(safe-area-inset-left, 0px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 49;
+  min-height: 44px;
+  border: 1px solid #173f3455;
+  border-radius: 999px;
+  padding: 10px 18px;
+  color: #173f34;
+  background: #fafaf6;
+  box-shadow: 0 6px 20px #173f3420;
+  font: 400 14px/1.3 'Poppins',sans-serif;
+  cursor: pointer;
+}
+#volver-consulta-arista:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 500px) {
+  body:has(#volver-consulta-arista:not([hidden])) .whatsapp-float-copy { display: none; }
+}
