@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="es-CL">
 <head>
@@ -157,7 +160,7 @@
     }
     @media (max-width: 32rem) { .quote-fields { grid-template-columns: minmax(0, 1fr); } }
   </style>
-</head>
+{% include clarity.html %}</head>
 <body class="service-stage">
   <div class="service-photos" aria-hidden="true">
     <img class="service-photo is-visible" src="/recursos/assets/02.jpg" alt="" style="object-position: 50% 62%" fetchpriority="high" decoding="async">
@@ -281,11 +284,11 @@
       <div class="quote-fields">
         <div>
           <label for="quote-name">Nombre</label>
-          <input id="quote-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+          <input id="quote-name" name="name" type="text" autocomplete="name" maxlength="120" required data-clarity-mask="true">
         </div>
         <div>
           <label for="quote-email">Correo electrónico</label>
-          <input id="quote-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          <input id="quote-email" name="email" type="email" autocomplete="email" maxlength="254" required data-clarity-mask="true">
         </div>
         <div id="quote-area-field">
           <label for="quote-service">Área de servicio</label>
@@ -302,11 +305,11 @@
         </div>
         <div>
           <label for="quote-phone">Teléfono (opcional)</label>
-          <input id="quote-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+          <input id="quote-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" data-clarity-mask="true">
         </div>
         <div class="quote-message">
           <label for="quote-message">¿Qué necesitas cotizar?</label>
-          <textarea id="quote-message" name="message" rows="4" maxlength="2000" required></textarea>
+          <textarea id="quote-message" name="message" rows="4" maxlength="2000" required data-clarity-mask="true"></textarea>
         </div>
       </div>
       <p class="quote-note">Usaremos estos datos para responder tu solicitud.</p>
