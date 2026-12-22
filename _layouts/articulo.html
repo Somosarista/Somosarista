@@ -265,7 +265,7 @@
     <a class="article-kicker" href="{{ article_listing }}">ARISTA · Artículos</a>
     <article>
       <h1>{{ page.title | escape }}</h1>
-      <p class="article-lead">{{ page.lead | escape }}</p>
+      <p class="article-lead">{{ page.lead | escape }}{% if page.lead_source %} <a href="{{ page.lead_source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ page.lead_source.label | escape }}</a>{% endif %}</p>
       <p class="article-date">{% include fecha-articulo.html date=page.date %}</p>
       <div class="article-content">
         <img class="article-image" src="{{ page.card.image }}" alt="{{ page.card.alt | escape }}" width="{{ page.card.width }}" height="{{ page.card.height }}" decoding="async">
