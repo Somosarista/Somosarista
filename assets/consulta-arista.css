@@ -267,27 +267,3 @@ html.con-consulta-arista { overflow: hidden; }
     to { transform: translateY(0); opacity: 1; }
   }
 }
-#volver-consulta-arista[hidden],
-.con-consulta-arista #volver-consulta-arista { display: none; }
-#volver-consulta-arista {
-  position: fixed;
-  left: calc(18px + env(safe-area-inset-left, 0px));
-  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-  z-index: 49;
-  min-height: 44px;
-  border: 1px solid #173f3455;
-  border-radius: 999px;
-  padding: 10px 18px;
-  color: #173f34;
-  background: #fafaf6;
-  box-shadow: 0 6px 20px #173f3420;
-  font: 400 14px/1.3 'Poppins',sans-serif;
-  cursor: pointer;
-}
-#volver-consulta-arista:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-@media (max-width: 500px) {
-  body:has(#volver-consulta-arista:not([hidden])) .whatsapp-float-copy { display: none; }
-}

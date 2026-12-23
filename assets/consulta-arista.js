@@ -1,10 +1,9 @@
 (() => {
   const panel = document.getElementById('consulta-arista');
-  const restore = document.getElementById('volver-consulta-arista');
-  if (!panel?.showModal || !restore) return;
+  if (!panel?.showModal) return;
 
-  const key = 'arista.consulta.v1';
-  const day = 24 * 60 * 60 * 1000;
+  const key = 'arista.consulta.visita.v1';
+  let seenThisPage = null;
   const article = document.querySelector('.article-main .article-content');
   const button = panel.querySelector('a');
   const blocked = ['#contacto', '#colaboraciones'].map(id => document.querySelector(id)).filter(Boolean);
@@ -93,25 +92,18 @@
 
   setupSheet(panel, track);
 
-  // Un mismo plazo para la portada y los artículos. Sin cookies de identificación.
+  // Una apertura automática por pestaña, compartida entre portada y artículos.
   function recent() {
-    for (const type of ['localStorage', 'sessionStorage']) {
-      try {
-        const data = JSON.parse(window[type].getItem(key));
-        if (data?.until > Date.now()) return data;
-      } catch {}
-    }
-    return null;
+    try {
+      const data = JSON.parse(sessionStorage.getItem(key));
+      if (data?.seen) return data;
+    } catch {}
+    return seenThisPage;
   }
 
-  function remember(allowRestore) {
-    const value = JSON.stringify({ until: Date.now() + day, allowRestore });
-    for (const type of ['localStorage', 'sessionStorage']) {
-      try {
-        window[type].setItem(key, value);
-        break;
-      } catch {}
-    }
+  function remember() {
+    seenThisPage = { seen: true };
+    try { sessionStorage.setItem(key, JSON.stringify(seenThisPage)); } catch {}
   }
 
   function stop() {
@@ -121,8 +113,7 @@
 
   function contactStarted() {
     stop();
-    remember(false);
-    restore.hidden = true;
+    remember();
   }
 
   function inView(element) {
@@ -130,14 +121,13 @@
     return rect.bottom > 0 && rect.top < window.innerHeight;
   }
 
-  function open(manual) {
+  function open() {
     if (panel.open || document.querySelector('dialog[open], .mobile-menu[open]')) return;
     whatsapp = false;
     panel.showModal();
     document.documentElement.classList.add('con-consulta-arista');
-    remember(true);
+    remember();
     track('popup_visto');
-    if (manual) track('popup_reabierto');
   }
 
   function checkProgress() {
@@ -146,13 +136,10 @@
     stop();
     if (document.hidden) return;
     const saved = recent();
-    if (saved) {
-      restore.hidden = !saved.allowRestore;
-      return;
-    }
+    if (saved) return;
     if (document.activeElement?.closest('form, input, textarea, select, [contenteditable="true"]') ||
         blocked.some(inView) || window.getSelection()?.toString().trim()) return;
-    open(false);
+    open();
   }
 
   function schedule() {
@@ -169,12 +156,10 @@
   panel.addEventListener('close', () => {
     document.documentElement.classList.remove('con-consulta-arista');
     if (!whatsapp) {
-      remember(true);
-      restore.hidden = false;
+      remember();
       track('popup_cerrado');
     }
   });
-  restore.addEventListener('click', () => open(true));
   panel.querySelectorAll('[data-cerrar]').forEach(control => {
     control.addEventListener('click', () => panel.close());
   });
@@ -201,12 +186,10 @@
     if (!panel.contains(link)) link.addEventListener('click', contactStarted);
   });
   const form = document.getElementById('arista-contact-form');
-  form?.addEventListener('input', () => { stop(); restore.hidden = true; }, { once: true });
+  form?.addEventListener('input', () => { stop(); }, { once: true });
   form?.addEventListener('submit', contactStarted);
   const saved = recent();
-  if (saved) {
-    restore.hidden = !saved.allowRestore;
-  } else {
+  if (!saved) {
     document.addEventListener('visibilitychange', schedule, options);
     schedule();
   }
